@@ -55,6 +55,12 @@ Public API: `audit_l10n_catalogs`, `audit_font_rfn`, `audit_kinsoku`, `generate_
 
 Public API: `estimate_tokens`, `load_catalog`, `build_role_routing_map`, `parse_available_models`, `normalize_gemini_model_name`, `is_adaptive_policy`, `prompt_allows_any_model`, `clamp_thinking_level`, `select_available_gemini_model`, `resolve_role_model`, `extract_generate_content_gemini_models`, `fetch_gemini_models_live`, `render_updated_profile_text`, `sync_agents_from_catalog`, `audit_model_efficiency`, `build_token_report`, `cmd_audit`, `cmd_resolve`, `cmd_sync_gemini`, `cmd_sync_agents`, `cmd_token_report`, `build_parser`, `main`
 
+## `scripts/skill_routing.py`
+
+Dynamic skill-to-agent resolution and multi-provider dispatch helpers imported by `scripts/studio_orchestrator.py` (supports `.agents/skills/*/SKILL.md`, mounted `.agents/skills.json` skills, `studio/toolkit_catalog.json`, custom skills/agents, negative `"Not for ..."` disclaimer stripping, and Gemini/Claude/OpenAI tool mapping).
+
+Public API: `strip_negative_clauses`, `load_skill_index`, `match_skills_for_prompt`, `cross_harness_tool_map`, `resolve_skill_owners`, `resolve_brief_skills`, `format_route_skill_markdown`
+
 ## `scripts/skill_scout.py`
 
 | Subcommand | Flags |
@@ -88,11 +94,12 @@ Public API: `normalize_repo_url`, `validate_https_repo_url`, `parse_semver_tuple
 |---|---|
 | `audit-pipelines` | `--format`, `--project-root`, `--strict` |
 | `audit-roster` | `--format`, `--project-root` |
-| `build-brief` | `--allow-any-model`, `--commit-sha`, `--effort-tier`, `--extra-constraints`, `--format`, `--objective`, `--project-root`, `--reviewer`, `--role` |
+| `build-brief` | `--allow-any-model`, `--commit-sha`, `--effort-tier`, `--extra-constraints`, `--format`, `--objective`, `--project-root`, `--reviewer`, `--role`, `--skills` |
 | `capability-map` | `--format`, `--global-skills-dir`, `--include-global`, `--project-root` |
 | `check-wave` | `--fail-on-conflict`, `--format`, `--project-root`, `--roles` |
-| `route` | `--allow-any-model`, `--format`, `--max-roles`, `--milestone`, `--platform`, `--project-root`, `--prompt`, `--prompt-file` |
+| `route` | `--allow-any-model`, `--format`, `--max-roles`, `--milestone`, `--platform`, `--project-root`, `--prompt`, `--prompt-file`, `--skills` |
 | `route-pipeline` | `--format`, `--pipeline`, `--project-root` |
+| `route-skill` | `--format`, `--platform`, `--project-root`, `--query`, `--skill`, `--skills` |
 | `validate-handoff` | `--format`, `--project-root`, `--require-pass` |
 
 Public API: `head_role_for`, `AgentRecord`, `pod_for_role`, `parse_roster_reviewers`, `load_studio_agents`, `globs_overlap`, `find_write_conflicts`, `schedule_wave`, `route_prompt`, `build_delegation_brief`, `validate_handoff_payload`, `audit_studio_roster`, `build_capability_map`, `audit_pipelines`, `route_pipeline`, `format_route_markdown`, `format_wave_markdown`, `format_brief_markdown`, `format_audit_markdown`, `format_capability_map_markdown`, `format_pipeline_audit_markdown`, `format_route_pipeline_markdown`, `build_parser`, `main`
@@ -134,6 +141,7 @@ Public API: `summarize`, `load_agents`, `load_commands`, `load_skills`, `skill_c
 | `scripts/test_guard_protected_paths.py` | `python -m unittest` |
 | `scripts/test_l10n_pipeline.py` | `python -m unittest` |
 | `scripts/test_model_efficiency.py` | `python -m unittest` |
+| `scripts/test_skill_routing.py` | `python -m unittest` |
 | `scripts/test_skill_scout.py` | `python -m unittest` |
 | `scripts/test_studio_curator.py` | `python -m unittest` |
 | `scripts/test_studio_orchestrator.py` | `python -m unittest` |

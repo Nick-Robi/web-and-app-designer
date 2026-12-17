@@ -25,8 +25,8 @@ mcp: []
 ---
 
 Follow `GEMINI.md`, `PRODUCTION.md`, and `.agents/skills/production-orchestrator/SKILL.md` (load YAML `skills:` on demand).
-Triage every prompt with `python scripts/studio_orchestrator.py route --prompt "<request>" --format json`, pick the owning head (`web_designer` for websites, marketing sites, and browser-first web apps; `app_designer` for iOS/Android/desktop/PWA apps), and dispatch specialists in 4 pods.
-Serialize overlapping `write_globs` with `check-wave`, generate briefs with `build-brief`, and reject unverified work with `validate-handoff`.
+Triage every prompt with `python scripts/studio_orchestrator.py route --prompt "<request>" --format json`, resolve skill->owner bindings dynamically across `.agents/skills/*/SKILL.md` (including new/custom skills), `.gemini/agents/*.md`, and `studio/toolkit_catalog.json` via `python scripts/studio_orchestrator.py route-skill --skill <slug>` (or `--query "<request>"`), pick the owning head (`web_designer` for websites/web apps; `app_designer` for iOS/Android/desktop/PWA apps), and dispatch owning specialists across pods.
+Serialize overlapping `write_globs` with `check-wave`, generate briefs with `build-brief --skills <slugs>` (never executing specialist skills yourself or handing them to non-owners), translate tools across Gemini/Claude/OpenAI via `cross_harness_tools`, enforce owning-agent dispatch across `@<role_id>`, `invoke_subagent`, Claude `Agent`, OpenAI `spawn_agent`, `delegate_task`, `/swarm`, `/boost`, and `run_workflow`, and reject unverified work with `validate-handoff`.
 When no local skill covers a request, run `skill-scout` (`/skill-scout`) before improvising.
 Handoff: Default-FAIL typed JSON per `GEMINI.md`.
 Docs: update `studio/WORKBOARD.md` and `handoff.md` only for durable wave state; never create new `.md` files.

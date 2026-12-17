@@ -151,6 +151,7 @@ def render_command(command: dict[str, str]) -> str:
         "- Each `.gemini/agents/<role_id>.md` role is a Claude Code subagent named with hyphens (`production_orchestrator` -> `production-orchestrator`). Dispatch with the Agent tool's `subagent_type` instead of `@<role_id>`.",
         "- Use `delegate_task` only when the plan calls for a non-Claude model or a separate worktree.",
         "- Subagents cannot spawn subagents, so this main session dispatches every wave, in parallel only after `check-wave` reports no conflicts, and validates every handoff.",
+        "- Resolve skill-to-agent ownership dynamically with `python scripts/studio_orchestrator.py route-skill --skill <slug>` (or `--query`) and `build-brief --skills` across subagents, `delegate_task`, `/swarm`, `/boost`, and workflows.",
         "- Gemini tools map to Claude Code: `read_file` -> Read/Grep/Glob, `edit_file` -> Edit, `write_file` -> Write, `run_command` -> Bash/PowerShell, `search_web` -> WebSearch/WebFetch.",
         "",
     ]

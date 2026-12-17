@@ -17,6 +17,7 @@ if str(REPO_ROOT) not in sys.path:
 from scripts import check_repository as cr
 from scripts import grading_rubric as gr
 from scripts import model_efficiency as me
+from scripts import skill_routing as sr
 
 SCHEMA_VERSION = "2.0.0"
 TOOLKIT_CATALOG_REL = "studio/toolkit_catalog.json"
@@ -403,120 +404,24 @@ WEB_EXCLUDED_GLOBAL_NAMES = frozenset({
 })
 
 ADVISORY_GLOBAL_TOOLKITS: tuple[dict[str, Any], ...] = (
-    {
-        "name": "blender-asset-qa",
-        "category": "global_3d_qa",
-        "description": "Mandatory Blender 5.3 geometry, normal, z-fighting, floating-part, UV, skinning, and multi-angle review sheet QA gate with Market-Calibrated Grading.",
-        "domains": ["realistic_3d_humanoid", "stylized_3d_character"],
-    },
-    {
-        "name": "blender-workflow-recipes",
-        "category": "global_3d_workflow",
-        "description": "End-to-end Blender 5.3 playbooks chaining modeling, retopo, baking, rigging, and QA gates.",
-        "domains": ["realistic_3d_humanoid", "stylized_3d_character"],
-    },
-    {
-        "name": "blender-character-rigging",
-        "category": "global_3d_rigging",
-        "description": "Blender 5.3 Rigify metarig fit/generate, skinning, deformation stress poses, and game export skeletons.",
-        "domains": ["realistic_3d_humanoid", "stylized_3d_character"],
-    },
-    {
-        "name": "blender-retopology-uv",
-        "category": "global_3d_retopo_uv",
-        "description": "Blender 5.3 quad retopology, seam unwrapping, pixel-margin UV packing, and texel density calibration.",
-        "domains": ["realistic_3d_humanoid", "stylized_3d_character"],
-    },
-    {
-        "name": "blender-texture-baking",
-        "category": "global_3d_baking",
-        "description": "Blender 5.3 Cycles high-to-low normal, AO, curvature, base color, roughness, and ORM channel baking.",
-        "domains": ["realistic_3d_humanoid", "stylized_3d_character"],
-    },
-    {
-        "name": "blender-export-pipelines",
-        "category": "global_3d_export",
-        "description": "Verified Blender 5.3 GLB/FBX/USD export presets for Godot 4, Unity 6, Unreal Engine 5, and Web Three.js.",
-        "domains": ["realistic_3d_humanoid", "stylized_3d_character"],
-    },
-    {
-        "name": "blender-hardsurface-modeling",
-        "category": "global_3d_modeling",
-        "description": "Blender 5.3 hard-surface and prop modeling with non-destructive modifier stacks and weighted normals.",
-        "domains": ["realistic_3d_humanoid", "stylized_3d_character"],
-    },
-    {
-        "name": "blender-sculpting",
-        "category": "global_3d_sculpt",
-        "description": "Blender 5.3 organic sculpting, voxel remesh, multires, and sculpt-to-game handoff.",
-        "domains": ["realistic_3d_humanoid", "stylized_3d_character"],
-    },
-    {
-        "name": "blender-pbr-materials",
-        "category": "global_3d_materials",
-        "description": "Blender 5.3 PBR metal/roughness materials, ORM channel packing, and AgX/Khronos color management.",
-        "domains": ["realistic_3d_humanoid", "stylized_3d_character"],
-    },
-    {
-        "name": "blender-texturing",
-        "category": "global_3d_materials",
-        "description": "Blender 5.3 smart-material wear/grime layers, decals, trim sheets, and game texture baking.",
-        "domains": ["realistic_3d_humanoid", "stylized_3d_character"],
-    },
-    {
-        "name": "blender-game-optimization",
-        "category": "global_3d_optimization",
-        "description": "Real-time triangle/material/bone budgets, LOD chains, atlasing, and collision proxies in Blender 5.3.",
-        "domains": ["realistic_3d_humanoid", "stylized_3d_character"],
-    },
-    {
-        "name": "blender-stylized-npr",
-        "category": "global_3d_materials",
-        "description": "Blender 5.3 cel/toon shading, custom anime face normals, and inverted-hull outlines.",
-        "domains": ["stylized_3d_character"],
-    },
-    {
-        "name": "blender-geometry-nodes",
-        "category": "global_3d_procedural",
-        "description": "Blender 5.3 Geometry Nodes fields, scattering, procedural assets, and modifier tools.",
-        "domains": ["realistic_3d_humanoid", "stylized_3d_character"],
-    },
-    {
-        "name": "image-to-sculpt",
-        "category": "global_3d_sculpt",
-        "description": "Single-image watertight 3D sculpt reconstruction measured against normals, depth, and silhouettes with Blender replay.",
-        "domains": ["realistic_3d_humanoid", "stylized_3d_character"],
-    },
-    {
-        "name": "meshoptimizer",
-        "category": "global_3d_optimization",
-        "description": "Native gltfpack CLI mesh simplification, vertex cache optimization, quantization, and KTX2/WebP compression.",
-        "domains": ["realistic_3d_humanoid", "stylized_3d_character", "engineering_code"],
-    },
-    {
-        "name": "deep-research",
-        "category": "global_research",
-        "description": "Evidence-backed primary-source research gate for validating novel pipelines and redesigning <5.0/10 DISCARD methods.",
-        "domains": [
-            "realistic_3d_humanoid",
-            "stylized_3d_character",
-            "web_app_ui",
-            "engineering_code",
-            "writing_narrative_spec",
-        ],
-    },
-    {
-        "name": "gemini-frontend-design",
-        "category": "global_ui_design",
-        "description": "Custom SaaS/workspace web UI design system and typography craft.",
-        "domains": ["web_app_ui"],
-    },
-    {
-        "name": "gamedev-pipeline-router",
-        "category": "global_gamedev_routing",
-        "description": "Cross-engine game development skill routing across Godot, Unity, Unreal, Three.js, and Blender pipelines.",
-        "domains": ["realistic_3d_humanoid", "stylized_3d_character", "engineering_code"],
-    },
+    {"name": "blender-asset-qa", "category": "global_3d_qa", "description": "Mandatory Blender 5.3 geometry, normal, z-fighting, floating-part, UV, skinning, and multi-angle review sheet QA gate with Market-Calibrated Grading.", "domains": ["realistic_3d_humanoid", "stylized_3d_character"]},
+    {"name": "blender-workflow-recipes", "category": "global_3d_workflow", "description": "End-to-end Blender 5.3 playbooks chaining modeling, retopo, baking, rigging, and QA gates.", "domains": ["realistic_3d_humanoid", "stylized_3d_character"]},
+    {"name": "blender-character-rigging", "category": "global_3d_rigging", "description": "Blender 5.3 Rigify metarig fit/generate, skinning, deformation stress poses, and game export skeletons.", "domains": ["realistic_3d_humanoid", "stylized_3d_character"]},
+    {"name": "blender-retopology-uv", "category": "global_3d_retopo_uv", "description": "Blender 5.3 quad retopology, seam unwrapping, pixel-margin UV packing, and texel density calibration.", "domains": ["realistic_3d_humanoid", "stylized_3d_character"]},
+    {"name": "blender-texture-baking", "category": "global_3d_baking", "description": "Blender 5.3 Cycles high-to-low normal, AO, curvature, base color, roughness, and ORM channel baking.", "domains": ["realistic_3d_humanoid", "stylized_3d_character"]},
+    {"name": "blender-export-pipelines", "category": "global_3d_export", "description": "Verified Blender 5.3 GLB/FBX/USD export presets for Godot 4, Unity 6, Unreal Engine 5, and Web Three.js.", "domains": ["realistic_3d_humanoid", "stylized_3d_character"]},
+    {"name": "blender-hardsurface-modeling", "category": "global_3d_modeling", "description": "Blender 5.3 hard-surface and prop modeling with non-destructive modifier stacks and weighted normals.", "domains": ["realistic_3d_humanoid", "stylized_3d_character"]},
+    {"name": "blender-sculpting", "category": "global_3d_sculpt", "description": "Blender 5.3 organic sculpting, voxel remesh, multires, and sculpt-to-game handoff.", "domains": ["realistic_3d_humanoid", "stylized_3d_character"]},
+    {"name": "blender-pbr-materials", "category": "global_3d_materials", "description": "Blender 5.3 PBR metal/roughness materials, ORM channel packing, and AgX/Khronos color management.", "domains": ["realistic_3d_humanoid", "stylized_3d_character"]},
+    {"name": "blender-texturing", "category": "global_3d_materials", "description": "Blender 5.3 smart-material wear/grime layers, decals, trim sheets, and game texture baking.", "domains": ["realistic_3d_humanoid", "stylized_3d_character"]},
+    {"name": "blender-game-optimization", "category": "global_3d_optimization", "description": "Real-time triangle/material/bone budgets, LOD chains, atlasing, and collision proxies in Blender 5.3.", "domains": ["realistic_3d_humanoid", "stylized_3d_character"]},
+    {"name": "blender-stylized-npr", "category": "global_3d_materials", "description": "Blender 5.3 cel/toon shading, custom anime face normals, and inverted-hull outlines.", "domains": ["stylized_3d_character"]},
+    {"name": "blender-geometry-nodes", "category": "global_3d_procedural", "description": "Blender 5.3 Geometry Nodes fields, scattering, procedural assets, and modifier tools.", "domains": ["realistic_3d_humanoid", "stylized_3d_character"]},
+    {"name": "image-to-sculpt", "category": "global_3d_sculpt", "description": "Single-image watertight 3D sculpt reconstruction measured against normals, depth, and silhouettes with Blender replay.", "domains": ["realistic_3d_humanoid", "stylized_3d_character"]},
+    {"name": "meshoptimizer", "category": "global_3d_optimization", "description": "Native gltfpack CLI mesh simplification, vertex cache optimization, quantization, and KTX2/WebP compression.", "domains": ["realistic_3d_humanoid", "stylized_3d_character", "engineering_code"]},
+    {"name": "deep-research", "category": "global_research", "description": "Evidence-backed primary-source research gate for validating novel pipelines and redesigning <5.0/10 DISCARD methods.", "domains": ["realistic_3d_humanoid", "stylized_3d_character", "web_app_ui", "engineering_code", "writing_narrative_spec"]},
+    {"name": "gemini-frontend-design", "category": "global_ui_design", "description": "Custom SaaS/workspace web UI design system and typography craft.", "domains": ["web_app_ui"]},
+    {"name": "gamedev-pipeline-router", "category": "global_gamedev_routing", "description": "Cross-engine game development skill routing across Godot, Unity, Unreal, Three.js, and Blender pipelines.", "domains": ["realistic_3d_humanoid", "stylized_3d_character", "engineering_code"]},
 )
 PORTABLE_GLOBAL_TOOLKITS = ADVISORY_GLOBAL_TOOLKITS
 
@@ -1438,9 +1343,11 @@ def route_prompt(
     milestone: str | None = None,
     allow_any_model: bool = False,
     max_roles: int = 6,
+    skills: list[str] | None = None,
 ) -> dict[str, Any]:
     agents = load_studio_agents(root)
     catalog = me.load_catalog(root)
+    toolkit_catalog = load_toolkit_catalog(root)
     prompt_clean = prompt.strip()
     prompt_lower = prompt_clean.lower()
 
@@ -1457,15 +1364,19 @@ def route_prompt(
     wants_full_panel = any(tok in prompt_lower for tok in USABILITY_PANEL_TRIGGERS)
     head_role = head_role_for(platform, prompt_lower)
 
-    scores: list[tuple[int, str, list[str]]] = []
+    base_rows: list[tuple[int, str, list[str]]] = []
+    keyword_hit_roles: set[str] = set()
     for role_id, rec in sorted(agents.items()):
         if role_id == "production_orchestrator":
             continue
         kw_hits = _keyword_hits(prompt_lower, ROLE_KEYWORDS.get(role_id, ()))
+        if kw_hits:
+            keyword_hit_roles.add(role_id)
         score = len(kw_hits) * 4
         if role_id in prompt_lower or role_id.replace("_", " ") in prompt_lower:
             score += 12
             kw_hits.append(f"explicit:{role_id}")
+            keyword_hit_roles.add(role_id)
         desc_tokens = {
             t
             for t in re.findall(r"[a-z0-9][a-z0-9_-]{3,}", rec.description.lower())
@@ -1484,8 +1395,18 @@ def route_prompt(
             score += 2
         if platform == "web" and role_id == "frontend_engineer":
             score += 2
-        if score > 0:
-            scores.append((score, role_id, kw_hits or overlap[:3]))
+        base_rows.append((score, role_id, kw_hits or overlap[:3]))
+
+    skill_match = sr.match_skills_for_prompt(
+        root, prompt_clean, agents, toolkit_catalog=toolkit_catalog, platform=platform,
+        explicit_skills=skills, require_keyword_hit_for_coowners=True, keyword_hit_roles=keyword_hit_roles,
+    )
+    role_boosts, role_matched_skills = skill_match["role_boosts"], skill_match["role_matched_skills"]
+    scores: list[tuple[int, str, list[str]]] = []
+    for base_score, role_id, sigs in base_rows:
+        total = base_score + role_boosts.get(role_id, 0)
+        if total > 0:
+            scores.append((total, role_id, sigs + [f"skill:{sk}" for sk in role_matched_skills.get(role_id, [])]))
 
     scores.sort(key=lambda item: (-item[0], item[1]))
 
@@ -1566,7 +1487,6 @@ def route_prompt(
         effort_tier = "Tier 3"
         topology = "pod_batched_dag"
 
-    toolkit_catalog = load_toolkit_catalog(root)
     cross_family_recommended = cross_family_allowed and (
         effort_tier in ("Tier 2", "Tier 3")
         or bool(tripwires)
@@ -1612,6 +1532,7 @@ def route_prompt(
                 ),
                 "swarm_alternatives_unlocked": resolved.get("swarm_alternatives_unlocked", {}),
                 "primary_skill": f".agents/skills/{role_id.replace('_', '-')}/SKILL.md",
+                "activated_skills": role_matched_skills.get(role_id, []),
                 "skills": list(rec.skills),
                 "mcp": list(rec.mcp),
                 "write_globs": list(rec.write_globs),
@@ -1646,6 +1567,7 @@ def route_prompt(
             },
         },
         "assignments": assignments,
+        "matched_skills": skill_match["matched_skills"],
         "wave_plan": wave_plan,
         "tripwires": tripwires,
     }
@@ -1661,6 +1583,7 @@ def build_delegation_brief(
     extra_constraints: str | None = None,
     effort_tier: str = "Tier 1",
     allow_any_model: bool = False,
+    skills: list[str] | None = None,
 ) -> dict[str, Any]:
     agents = load_studio_agents(root)
     if role_id not in agents:
@@ -1694,6 +1617,8 @@ def build_delegation_brief(
     sha = (commit_sha or "").strip() or _detect_git_head_sha(root)
     oracles = list(ROLE_DEFAULT_ORACLES.get(role_id, ("python scripts/check_repository.py",)))
     primary_skill = f".agents/skills/{role_id.replace('_', '-')}/SKILL.md"
+    activated_skills = sr.resolve_brief_skills(root, role_id, objective, agents, requested_skills=skills, toolkit_catalog=toolkit_catalog)
+    cross_harness_tools = sr.cross_harness_tool_map(rec.tools)
     grading_domain = _grading_domain_for_role(role_id)
     cross_family_rec = effort_tier in ("Tier 2", "Tier 3") or role_id in CROSS_FAMILY_HIGH_STAKES_ROLES
 
@@ -1743,6 +1668,8 @@ def build_delegation_brief(
             "pod_label": rec.pod_label,
             "agent_profile": f".gemini/agents/{role_id}.md",
             "primary_skill": primary_skill,
+            "activated_skills": activated_skills,
+            "cross_harness_tools": cross_harness_tools,
             "secondary_skills": [s for s in rec.skills if s != role_id.replace("_", "-")],
             "capability_tier": resolved["capability_tier"],
             "model": resolved["selected_model"],
@@ -2540,6 +2467,10 @@ def format_route_markdown(result: dict[str, Any]) -> str:
         for c in result["wave_plan"]["conflicts"]:
             globs = ", ".join(f"`{g['glob_a']}` <-> `{g['glob_b']}`" for g in c["overlapping_globs"][:3])
             lines.append(f"- `{c['role_a']}` vs `{c['role_b']}`: {globs}")
+    if result.get("matched_skills"):
+        lines.extend(["", "## Matched Skills", ""])
+        for m in result["matched_skills"]:
+            lines.append(f"- **`{m['skill']}`** (`{m['match_reason']}`): owners={', '.join(f'`{r}`' for r in m['bound_roles']) or 'unassigned'}")
     if result["tripwires"]:
         lines.extend(["", "## Mandatory Cross-Cutting Tripwires", ""])
         for tw in result["tripwires"]:
@@ -2586,6 +2517,8 @@ def format_brief_markdown(brief: dict[str, Any]) -> str:
         f"# Delegation Brief — `{p1['role_id']}` ({brief['effort_tier']})",
         "",
         f"1. **Role & Progressive Disclosure Load**: Load `{p1['agent_profile']}` and `{p1['primary_skill']}` (secondary on demand: {', '.join(f'`{s}`' for s in p1['secondary_skills']) or 'none'}). Tier: `{p1['capability_tier']}`, model: `{p1['model']}` (advisory Gemini `{p1['advisory_gemini_model']}`, thinking `{p1['thinking_level']}`, policy `{p1['provider_policy']}`). MCPs: {', '.join(f'`{m}`' for m in p1['mcp_servers']) or 'none'}.",
+        *(["   - **Activated Skill Bindings**: " + ", ".join(f"`{x['skill']}` -> `{x['relative_path']}` ({x['reason']})" for x in p1["activated_skills"])] if p1.get("activated_skills") else []),
+        *(["   - **Cross-Harness Tool Equivalents**: " + "; ".join(f"`{t}` (Claude `{m['claude']}`, OpenAI `{m['openai_codex']}`)" for t, m in p1["cross_harness_tools"].items())] if p1.get("cross_harness_tools") else []),
         f"2. **Bounded Objective & Input Revision**: {p2['objective']} (pinned revision: `{p2['input_commit_sha']}`).",
         f"3. **Write Scope & Negative Boundaries**: Allowed scope: {write_scope}.",
     ]
@@ -2772,6 +2705,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_route.add_argument("--milestone", choices=("M0", "M1", "M2", "M3", "M4", "M5", "M6"), default=None)
     p_route.add_argument("--allow-any-model", action="store_true")
     p_route.add_argument("--max-roles", type=int, default=6)
+    p_route.add_argument("--skills", default="", help="Comma-separated activated skill slugs to bind to owning specialists.")
     p_route.add_argument("--format", choices=("json", "markdown"), default="json")
 
     p_wave = sub.add_parser("check-wave", help="Check write_globs overlaps and compute conflict-free execution waves.")
@@ -2789,6 +2723,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_brief.add_argument("--extra-constraints", default=None)
     p_brief.add_argument("--effort-tier", choices=VALID_EFFORT_TIERS, default="Tier 1")
     p_brief.add_argument("--allow-any-model", action="store_true")
+    p_brief.add_argument("--skills", default="", help="Comma-separated activated skill slugs bound to the target specialist.")
     p_brief.add_argument("--format", choices=("json", "markdown"), default="markdown")
 
     p_handoff = sub.add_parser("validate-handoff", help="Validate a Default-FAIL typed JSON handoff payload and cross-family grading_report.")
@@ -2823,6 +2758,14 @@ def build_parser() -> argparse.ArgumentParser:
     p_proute.add_argument("--pipeline", choices=VALID_PIPELINES, required=True)
     p_proute.add_argument("--format", choices=("json", "markdown"), default="json")
 
+    p_rskill = sub.add_parser("route-skill", help="Resolve requested or matched skill slugs to owning specialist roles and multi-provider dispatch channels.")
+    p_rskill.add_argument("--project-root", type=Path, default=REPO_ROOT)
+    p_rskill.add_argument("--skill", action="append", default=[], help="Skill slug to resolve (repeatable).")
+    p_rskill.add_argument("--skills", default="", help="Comma-separated skill slugs to resolve.")
+    p_rskill.add_argument("--query", default="", help="Optional task description used to match skills.")
+    p_rskill.add_argument("--platform", choices=("web", "ios", "android", "desktop", "cross-platform"), default=None)
+    p_rskill.add_argument("--format", choices=("json", "markdown"), default="json")
+
     return parser
 
 
@@ -2844,6 +2787,7 @@ def main(argv: list[str] | None = None) -> int:
             milestone=args.milestone,
             allow_any_model=args.allow_any_model,
             max_roles=args.max_roles,
+            skills=[s.strip() for s in args.skills.split(",") if s.strip()] or None,
         )
         print(format_route_markdown(result) if args.format == "markdown" else json.dumps(result, indent=2))
         return 0
@@ -2869,6 +2813,7 @@ def main(argv: list[str] | None = None) -> int:
                 extra_constraints=args.extra_constraints,
                 effort_tier=args.effort_tier,
                 allow_any_model=args.allow_any_model,
+                skills=[s.strip() for s in args.skills.split(",") if s.strip()] or None,
             )
         except ValueError as exc:
             print(json.dumps({"valid": False, "error": str(exc)}, indent=2), file=sys.stderr)
@@ -2927,6 +2872,15 @@ def main(argv: list[str] | None = None) -> int:
         plan = route_pipeline(root, args.pipeline)
         print(format_route_pipeline_markdown(plan) if args.format == "markdown" else json.dumps(plan, indent=2))
         return 0
+
+    if args.command == "route-skill":
+        req_skills = list(args.skill or []) + [s.strip() for s in (args.skills or "").split(",") if s.strip()]
+        res = sr.resolve_skill_owners(root, load_studio_agents(root), schedule_wave, skills=req_skills, query=args.query, toolkit_catalog=load_toolkit_catalog(root), platform=args.platform)
+        print(sr.format_route_skill_markdown(res) if args.format == "markdown" else json.dumps(res, indent=2))
+        if res["unknown_skills"]:
+            print(f"Unknown skills: {', '.join(res['unknown_skills'])}", file=sys.stderr)
+            return 1
+        return 0 if res["owning_roles"] else 1
 
     return 1
 

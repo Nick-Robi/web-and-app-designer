@@ -3,7 +3,7 @@
 One-page lookup for **every way to invoke the studio**: Gemini CLI slash commands, `@agent` calls, skill loads, deterministic `scripts/` CLI subcommands, Node tooling, and CI entry points, each with its intended purpose.
 
 <!-- BEGIN GENERATED:counts -->
-**3** slash commands · **27** agent calls · **44** CLI commands · **55** skills
+**3** slash commands · **27** agent calls · **45** CLI commands · **55** skills
 <!-- END GENERATED:counts -->
 
 > **Keep it current:** the tables marked *generated* are rebuilt from `.gemini/commands/*.toml`, `.gemini/agents/*.md` frontmatter, `.agents/skills/*/SKILL.md` frontmatter, every script's argparse `help=` text, and the CI files by `python scripts/wiki_sync.py index`. CI fails on drift (`python scripts/wiki_sync.py index --check`), so edit the sources, not the generated rows. The hand-written sections (*Quick Intent Lookup*, *How Calls Work*, *Node Tooling*) are edited here directly.
@@ -33,6 +33,7 @@ One-page lookup for **every way to invoke the studio**: Gemini CLI slash command
 | Run several agents in parallel without write collisions | `python scripts/studio_orchestrator.py check-wave --roles <r1,r2,...>` | Detects overlapping `write_globs` and computes conflict-free waves. |
 | Write a delegation prompt for a specialist | `python scripts/studio_orchestrator.py build-brief --role <role_id> --objective "<goal>"` | 7-part brief with model, constraints, and reviewer. |
 | Inspect live agents, skills, MCPs, scripts, and global toolkits | `python scripts/studio_orchestrator.py capability-map --format markdown` | Dynamic capability map with specialist affinity. |
+| Resolve skill slug or query to owning agent across Gemini/Claude/OpenAI | `python scripts/studio_orchestrator.py route-skill --skill <slug>` | Maps local/custom/cataloged skills to owning `.gemini/agents/*.md` and dispatch channels. |
 | Get the canonical non-redundant stage pipeline | `python scripts/studio_orchestrator.py route-pipeline --pipeline <web-marketing\|web-app\|native-app\|commerce-account\|content-l10n\|security-release\|studio-maintenance> --format markdown` | Enforces stage boundaries and eliminates overlapping skills. |
 | Audit skill/MCP wiring and overlap clusters | `python scripts/studio_orchestrator.py audit-pipelines --format json` | Detects unmapped skills, unused MCPs, and missing reviewers. |
 | Grade a deliverable against commercial 10/10 anchors | `python scripts/grading_rubric.py evaluate <grade.json>` | Programmatic hard defect caps (`< 3.0`), anti-inflation check, and `< 5.0 DISCARD`. |
@@ -215,6 +216,7 @@ Flags for each subcommand are listed in [Scripts & Functions](SCRIPTS_AND_FUNCTI
 | `python scripts/studio_orchestrator.py capability-map` | Dynamically inspect live agents, skills, MCP servers, CLI scripts, specialist affinity, and global toolkits. |
 | `python scripts/studio_orchestrator.py audit-pipelines` | Audit skill mappings, MCP references, overlap clusters, reviewer pairings, and head-agent deep-research wiring. |
 | `python scripts/studio_orchestrator.py route-pipeline` | Emit the canonical non-redundant stage sequence for a web/app production pipeline. |
+| `python scripts/studio_orchestrator.py route-skill` | Resolve requested or matched skill slugs to owning specialist roles and multi-provider dispatch channels. |
 | `python scripts/web_quality_pipeline.py audit-html` | Static WCAG 2.2 / SEO audit of built HTML files or directories. |
 | `python scripts/web_quality_pipeline.py audit-contrast` | WCAG 2.x contrast ratios for hex/rgb/oklch token pairs. |
 | `python scripts/web_quality_pipeline.py audit-budget` | Gzip-weighted JS/CSS/image budget audit of a build output directory. |
