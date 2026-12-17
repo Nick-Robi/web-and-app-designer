@@ -1,0 +1,32 @@
+{
+  "$schema": "https://raw.githubusercontent.com/google-gemini/gemini-cli/main/schemas/settings.schema.json",
+  "mcpServers": {
+    "playwright": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@playwright/mcp@0.0.86",
+        "--headless"
+      ],
+      "description": "Microsoft Playwright MCP (Apache-2.0; pinned at tools/web-ecosystem/playwright-mcp) for browser automation, accessibility snapshots, E2E flows, and usability sessions."
+    },
+    "chrome_devtools": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "chrome-devtools-mcp@1.14.0",
+        "--headless",
+        "--isolated"
+      ],
+      "description": "Chrome DevTools MCP (Apache-2.0; pinned at tools/web-ecosystem/chrome-devtools-mcp) for performance traces, Core Web Vitals, network, and console inspection."
+    },
+    "mobile": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@mobilenext/mobile-mcp@1.0.20"
+      ],
+      "description": "Mobile MCP (Apache-2.0; pinned at tools/web-ecosystem/mobile-mcp) for driving iOS simulators and Android emulators/devices."
+    }
+  }
+}

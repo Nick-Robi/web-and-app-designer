@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://studio.local/schemas/usability_report.schema.json",
+  "title": "Usability Tester Session & Panel Contract",
+  "description": "Default-FAIL typed contract for the three usability tester personas, enforced by scripts/web_quality_pipeline.py audit-usability.",
+  "oneOf": [
+    { "$ref": "#/$defs/session" },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sessions"],
+      "properties": {
+        "sessions": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/session" } }
+      }
+    }
+  ],
+  "$defs": {
+    "persona_id": {
+      "type": "string",
+      "enum": ["usability_tester_newcomer", "usability_tester_chaos_breaker", "usability_tester_accessibility"]
+    },
+    "task": {
+      "type": "object",
+      "required": ["id", "outcome", "duration_s"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "goal": { "type": "string" },
+        "outcome": { "type": "string", "enum": ["success", "assisted", "failed", "abandoned"] },
+        "duration_s": { "type": "number", "minimum": 0 },
+        "notes": { "type": "string" }
+      }
+    },
+    "finding": {
+      "type": "object",
+      "required": ["id", "title", "severity", "evidence_type", "repro_or_evidence", "status"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "severity": { "type": "string", "enum": ["blocker", "critical", "major", "minor", "cosmetic"] },
+        "evidence_type": {
+          "type": "string",
+          "enum": ["screenshot", "trace", "video", "console_log", "har", "axe_report", "repro_steps", "metric"]
+        },
+        "repro_or_evidence": { "type": "string", "minLength": 1 },
+        "wcag_criterion": { "type": "string" },
+        "status": { "type": "string", "enum": ["open", "fixed", "wont_fix", "needs_human"] }
+      }
+    },
+    "session": {
+      "type": "object",
+      "required": ["schema_version", "persona_id", "build", "commit_sha", "viewports", "tasks", "findings", "verdict"],
+      "properties": {
+        "schema_version": { "const": "1.0.0" },
+        "persona_id": { "$ref": "#/$defs/persona_id" },
+        "build": { "type": "string", "minLength": 1 },
+        "commit_sha": { "type": "string", "pattern": "^[0-9a-fA-F]{7,40}$" },
+        "viewports": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "constraints_tested": { "type": "array", "items": { "type": "string" } },
+        "tasks": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/task" } },
+        "findings": { "type": "array", "items": { "$ref": "#/$defs/finding" } },
+        "verdict": { "type": "string", "enum": ["PASS", "FAIL", "HOLD"] }
+      }
+    }
+  }
+}

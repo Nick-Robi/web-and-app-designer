@@ -1,0 +1,1229 @@
+{
+  "schema_version": "1.0.0",
+  "catalog_scope": "web_and_app_production_studio",
+  "boundary_policy": {
+    "never_ship_authoring_tools_in_product": true,
+    "zero_personal_paths": true,
+    "gemini_cli_mcp_config": ".gemini/settings.json",
+    "antigravity_plugins_dir": ".agents/plugins",
+    "ecosystem_manifest": "tools/web-ecosystem/manifest.json"
+  },
+  "counts": {
+    "roles": 27,
+    "workspace_skills": 55,
+    "role_skills": 27,
+    "core_skills": 7,
+    "vendored_skills": 21,
+    "ecosystem_tools": 13,
+    "antigravity_mcp_plugins": 2,
+    "global_skills_and_clis": 4
+  },
+  "workspace_skills": [
+    {
+      "id": "accessibility",
+      "category": "vendored",
+      "description": "Audit and improve web accessibility following WCAG 2.2 guidelines. Use when asked to \"improve accessibility\", \"a11y audit\", \"WCAG compliance\", \"screen reader support\", \"keyboard navigation\", or \"make accessible\".",
+      "when_to_use": "When auditing or remediating WCAG 2.2 AA compliance, keyboard navigation, focus states, ARIA semantics, screen reader flows, or color contrast.",
+      "why_useful": "Prevents accessibility regressions and legal barriers using concrete WCAG 2.2 checklists and verifiable audit criteria.",
+      "roles": [
+        "policy_analyst",
+        "qa_lead",
+        "test_automation_engineer",
+        "ui_designer",
+        "usability_tester_accessibility",
+        "ux_researcher"
+      ],
+      "relative_path": ".agents/skills/accessibility/SKILL.md"
+    },
+    {
+      "id": "account-engineer",
+      "category": "role",
+      "description": "Owns identity, authentication, authorization, billing, subscriptions, and entitlements: passkeys, OAuth 2.1/OIDC, sessions, roles, Stripe/RevenueCat/StoreKit/Play Billing, webhooks, and account export/deletion.",
+      "when_to_use": "When implementing authentication, passkeys, OAuth 2.1/OIDC, sessions, RBAC, subscription billing, entitlements, or GDPR account export/deletion.",
+      "why_useful": "Centralizes identity and entitlement invariants with zero-trust session hygiene and idempotent billing webhooks.",
+      "roles": [
+        "account_engineer"
+      ],
+      "relative_path": ".agents/skills/account-engineer/SKILL.md"
+    },
+    {
+      "id": "app-data-architecture",
+      "category": "core",
+      "description": "Shared data architecture workflow for web and mobile apps covering schema contracts, Postgres modeling and migrations, API data shapes, client caching and offline sync, local persistence, entitlement ledgers, analytics event schemas, and privacy-by-design retention.",
+      "when_to_use": "When designing shared schemas, Postgres tables/migrations, API contracts, client caching, offline sync, entitlement ledgers, or privacy-safe analytics models.",
+      "why_useful": "Keeps web, API, mobile, and desktop anchored to a single contract-first domain model and retention policy.",
+      "roles": [
+        "account_engineer",
+        "backend_engineer",
+        "commerce_engineer",
+        "frontend_engineer",
+        "native_app_engineer",
+        "product_analyst"
+      ],
+      "relative_path": ".agents/skills/app-data-architecture/SKILL.md"
+    },
+    {
+      "id": "app-designer",
+      "category": "role",
+      "description": "Head app designer for iOS, Android, desktop, and PWA apps: product vision, activation and retention loops, navigation architecture, platform conventions (Apple HIG, Material 3, desktop), offline and notification strategy, Design Razor and Cut Order, and evidence-based M0-M6 gate verdicts.",
+      "when_to_use": "When owning product vision, navigation architecture, platform conventions (Apple HIG, Material 3, desktop), offline/notification strategy, or M0-M6 gates for native, cross-platform, or installable apps.",
+      "why_useful": "Aligns mobile and desktop product scope, activation loops, and Design Razor cut decisions to device-verified evidence.",
+      "roles": [
+        "app_designer"
+      ],
+      "relative_path": ".agents/skills/app-designer/SKILL.md"
+    },
+    {
+      "id": "backend-engineer",
+      "category": "role",
+      "description": "Builds APIs and services for web and mobile apps: contract-first REST/GraphQL/RPC, Postgres data models and migrations, caching, queues and background jobs, webhooks, realtime, observability, and scalability.",
+      "when_to_use": "When building REST/GraphQL/RPC APIs, Postgres data access, caching, queues, background workers, webhooks, realtime streams, or backend observability.",
+      "why_useful": "Delivers contract-first, resilient services with safe migrations, rate limiting, and explicit failure handling.",
+      "roles": [
+        "backend_engineer"
+      ],
+      "relative_path": ".agents/skills/backend-engineer/SKILL.md"
+    },
+    {
+      "id": "brand-designer",
+      "category": "role",
+      "description": "Owns brand identity and visual direction for web and apps: logo usage, color and type systems, imagery and illustration style, iconography, app icons, favicons, and social/OG images, with licensed assets only.",
+      "when_to_use": "When defining visual identity, color and typography systems, art direction, logo rules, iconography, app icons, favicons, or Open Graph imagery.",
+      "why_useful": "Establishes cohesive, license-verified brand assets and visual direction outside generic AI defaults.",
+      "roles": [
+        "brand_designer"
+      ],
+      "relative_path": ".agents/skills/brand-designer/SKILL.md"
+    },
+    {
+      "id": "ci-expert",
+      "category": "role",
+      "description": "Owns CI/CD pipelines on GitHub Actions and GitLab CI for web and apps: lint/type/test/build stages, caching, sharding, preview deployments, mobile build jobs, OIDC credentials, pinned actions, and governance checks.",
+      "when_to_use": "When creating or hardening GitHub Actions or GitLab CI workflows, build caching, test sharding, preview deploys, OIDC auth, or SHA-pinned actions.",
+      "why_useful": "Keeps release pipelines fast, supply-chain safe, and deterministic across web and mobile builds.",
+      "roles": [
+        "ci_expert"
+      ],
+      "relative_path": ".agents/skills/ci-expert/SKILL.md"
+    },
+    {
+      "id": "commerce-engineer",
+      "category": "role",
+      "description": "Owns shopfronts and payments for selling goods and services: catalog and variants, cart, checkout, Stripe/Adyen/PayPal payments, wallets, tax, shipping, order lifecycle, inventory reservations, refunds and disputes, marketplace payouts, headless Shopify/Medusa/Saleor, and PCI DSS v4.0.1 scope.",
+      "when_to_use": "When building storefronts, product catalogs, carts, checkouts, Stripe/Adyen/PayPal/wallet payments, tax/shipping, inventory reservations, refunds, or marketplace payouts.",
+      "why_useful": "Enforces PCI DSS v4.0.1 scope boundaries, idempotent order lifecycles, and consumer-law-compliant checkout flows.",
+      "roles": [
+        "commerce_engineer"
+      ],
+      "relative_path": ".agents/skills/commerce-engineer/SKILL.md"
+    },
+    {
+      "id": "content-designer",
+      "category": "role",
+      "description": "Owns UX writing and content design for web and apps: voice and tone, microcopy, onboarding, empty and error states, notifications, help content, SEO-aware page copy, and structured content models ready for localization.",
+      "when_to_use": "When crafting voice and tone, UX microcopy, onboarding flows, empty/error states, notifications, help docs, SEO page copy, or localization-ready content models.",
+      "why_useful": "Replaces placeholder or jargon-heavy text with concise, structured content stored in product/content/ and locale catalogs.",
+      "roles": [
+        "content_designer"
+      ],
+      "relative_path": ".agents/skills/content-designer/SKILL.md"
+    },
+    {
+      "id": "core-web-vitals",
+      "category": "vendored",
+      "description": "Optimize Core Web Vitals (LCP, INP, CLS) for better page experience using field and lab evidence. Use when asked to \"improve Core Web Vitals\", \"fix LCP\", \"reduce CLS\", \"optimize INP\", \"page experience optimization\", or \"fix layout shifts\".",
+      "when_to_use": "When diagnosing or optimizing Largest Contentful Paint (LCP), Interaction to Next Paint (INP), or Cumulative Layout Shift (CLS) on web surfaces.",
+      "why_useful": "Targets p75 Core Web Vitals thresholds (LCP <= 2.5s, INP <= 200ms, CLS <= 0.1) using lab and field evidence.",
+      "roles": [
+        "frontend_engineer"
+      ],
+      "relative_path": ".agents/skills/core-web-vitals/SKILL.md"
+    },
+    {
+      "id": "deep-research",
+      "category": "core",
+      "description": "Conduct deep, multi-agent research on complex topics by spawning parallel subagents that independently search, analyze, and synthesize information. Use for broad surveys, multi-angle investigations, or exhaustive comparisons. Do not use for simple factual lookups.",
+      "when_to_use": "When tackling complex architectural comparisons, benchmark surveys, novel frameworks, or multi-angle prompt calibration before committing to a design.",
+      "why_useful": "Synthesizes multi-source evidence across parallel research tracks instead of relying on stale assumptions.",
+      "roles": [
+        "account_engineer",
+        "app_designer",
+        "backend_engineer",
+        "brand_designer",
+        "ci_expert",
+        "commerce_engineer",
+        "content_designer",
+        "frontend_engineer",
+        "growth_strategist",
+        "localization_lead",
+        "monetization_designer",
+        "motion_designer",
+        "native_app_engineer",
+        "policy_analyst",
+        "product_analyst",
+        "production_orchestrator",
+        "qa_lead",
+        "release_engineer",
+        "security_engineer",
+        "studio_curator",
+        "test_automation_engineer",
+        "ui_designer",
+        "usability_tester_accessibility",
+        "ux_researcher",
+        "web_designer"
+      ],
+      "relative_path": ".agents/skills/deep-research/SKILL.md"
+    },
+    {
+      "id": "design-taste-frontend",
+      "category": "vendored",
+      "description": "Anti-slop art direction, palette/type dealing, copy-slop linting, and real-browser visual consistency verification for websites, web apps, and app marketing surfaces (vendored & security-hardened from Leonxlnx/taste-skill v2.5.1).",
+      "when_to_use": "When establishing anti-slop art direction, bespoke palettes/typography, copy-slop linting, or real-browser visual consistency verification for web surfaces.",
+      "why_useful": "Eliminates generic template aesthetics and enforces intentional typography, spacing, and visual hierarchy.",
+      "roles": [
+        "brand_designer",
+        "content_designer",
+        "motion_designer",
+        "ui_designer",
+        "web_designer"
+      ],
+      "relative_path": ".agents/skills/design-taste-frontend/SKILL.md"
+    },
+    {
+      "id": "emil-design-eng",
+      "category": "vendored",
+      "description": "Emil Kowalski's design-engineering craft for tactile UI polish, interruptible motion physics, animation auditing, worst-case UI stress testing (break-ui), and taste distillation into DESIGN.md rules.",
+      "when_to_use": "When polishing tactile UI micro-interactions, tuning interruptible spring/easing motion, auditing animations, or stress-testing worst-case UI states.",
+      "why_useful": "Raises interactive craft with responsive, non-blocking animations and resilient component edge states.",
+      "roles": [
+        "motion_designer",
+        "ui_designer"
+      ],
+      "relative_path": ".agents/skills/emil-design-eng/SKILL.md"
+    },
+    {
+      "id": "frontend-engineer",
+      "category": "role",
+      "description": "Builds production web frontends: React/Next.js, Vite, Astro, SvelteKit, Vue; TypeScript; routing and rendering strategy (SSR/SSG/ISR/CSR); data fetching and caching; forms; state; and Core Web Vitals budgets.",
+      "when_to_use": "When implementing production web frontends in React/Next.js, Vite, Astro, SvelteKit, or Vue with SSR/SSG/ISR/CSR routing, forms, state, and bundle budgets.",
+      "why_useful": "Delivers fast, accessible, type-safe web applications that stay within Core Web Vitals and JS/CSS size budgets.",
+      "roles": [
+        "frontend_engineer"
+      ],
+      "relative_path": ".agents/skills/frontend-engineer/SKILL.md"
+    },
+    {
+      "id": "gc-sweeper",
+      "category": "core",
+      "description": "Bounded, non-destructive post-milestone garbage collection, anti-slop cleanup, deduplication, baseline ratcheting, and doc-gardening pass on a dedicated gc branch.",
+      "when_to_use": "When running a bounded post-milestone garbage collection, anti-slop cleanup, deduplication, baseline ratcheting, or doc-gardening pass on a dedicated gc branch.",
+      "why_useful": "Prevents codebase entropy from compounding while enforcing non-destructive quarantine, comment hygiene, and downward baseline ratcheting.",
+      "roles": [
+        "production_orchestrator",
+        "studio_curator"
+      ],
+      "relative_path": ".agents/skills/gc-sweeper/SKILL.md"
+    },
+    {
+      "id": "gemini-frontend-design",
+      "category": "core",
+      "description": "Design and build polished websites and web apps tailored to the brief. Use when creating or redesigning web interfaces, covering layout, color, typography, custom imagery, and motion.",
+      "when_to_use": "When designing and building bespoke web interfaces from a product brief across layout, color, typography, custom imagery, and motion.",
+      "why_useful": "Translates product goals into cohesive, brief-specific frontend implementations rather than boilerplate layouts.",
+      "roles": [
+        "frontend_engineer",
+        "ui_designer"
+      ],
+      "relative_path": ".agents/skills/gemini-frontend-design/SKILL.md"
+    },
+    {
+      "id": "growth-strategist",
+      "category": "role",
+      "description": "Owns positioning, acquisition, and launch for web and apps: SEO and content strategy, App Store Optimization, landing-page conversion, launch plans, referral and lifecycle messaging, and channel experiments.",
+      "when_to_use": "When planning market positioning, technical SEO, App Store Optimization (ASO), landing-page conversion, launch checklists, or referral/lifecycle experiments.",
+      "why_useful": "Connects acquisition channels, structured metadata, and measurable funnel goals directly to launch execution.",
+      "roles": [
+        "growth_strategist"
+      ],
+      "relative_path": ".agents/skills/growth-strategist/SKILL.md"
+    },
+    {
+      "id": "impeccable",
+      "category": "vendored",
+      "description": "Out-of-distribution UI design vocabulary and critique playbooks (critique, audit, polish, bolder, quieter, distill, harden, onboard, animate, colorize, typeset, layout, delight, overdrive, clarify, adapt, optimize) in pure markdown without external binary downloaders.",
+      "when_to_use": "When running structured UI design critiques or targeted visual refinement passes (audit, polish, bolder, quieter, distill, harden, clarify, adapt).",
+      "why_useful": "Provides precise out-of-distribution critique vocabulary to turn adequate interfaces into refined products.",
+      "roles": [
+        "app_designer",
+        "brand_designer",
+        "ui_designer",
+        "web_designer"
+      ],
+      "relative_path": ".agents/skills/impeccable/SKILL.md"
+    },
+    {
+      "id": "localization-lead",
+      "category": "role",
+      "description": "Owns internationalization and localization for web and apps: externalized ICU MessageFormat strings, locale formatting, pseudo-localization, RTL layouts, CJK line breaking, font coverage, and translation workflow.",
+      "when_to_use": "When setting up externalized ICU MessageFormat catalogs, locale formatting, pseudo-localization, RTL layout mirroring, CJK line breaking, or translation pipelines.",
+      "why_useful": "Catches truncation, concatenation, and directional layout bugs early via deterministic l10n_pipeline checks.",
+      "roles": [
+        "localization_lead"
+      ],
+      "relative_path": ".agents/skills/localization-lead/SKILL.md"
+    },
+    {
+      "id": "make-interfaces-feel-better",
+      "category": "vendored",
+      "description": "Practical micro-craft checklist for making interfaces feel tactile and cohesive \u2014 concentric border radii, optical alignment, layered transparent shadows vs structural borders, interruptible transitions, contextual icon animations, and typography polish.",
+      "when_to_use": "When executing final UI micro-craft checks on concentric border radii, optical alignment, layered shadows vs hairline borders, and subtle state transitions.",
+      "why_useful": "Delivers tactile visual cohesion across web and native surfaces through disciplined detail refinements.",
+      "roles": [
+        "app_designer",
+        "motion_designer",
+        "ui_designer"
+      ],
+      "relative_path": ".agents/skills/make-interfaces-feel-better/SKILL.md"
+    },
+    {
+      "id": "mcp-builder",
+      "category": "vendored",
+      "description": "Guide for creating high-quality MCP (Model Context Protocol) servers that enable LLMs to interact with external services through well-designed tools. Use when building MCP servers to integrate external APIs or services, whether in Python (FastMCP) or Node/TypeScript (MCP SDK).",
+      "when_to_use": "When designing or building new Model Context Protocol (MCP) servers in Python (FastMCP) or Node/TypeScript (MCP SDK).",
+      "why_useful": "Ensures custom tool bridges follow clean schemas, safe stdio/HTTP transports, and predictable agent ergonomics.",
+      "roles": [
+        "backend_engineer",
+        "studio_curator"
+      ],
+      "relative_path": ".agents/skills/mcp-builder/SKILL.md"
+    },
+    {
+      "id": "mobile-ios-design",
+      "category": "vendored",
+      "description": "Master iOS Human Interface Guidelines and SwiftUI patterns for building native iOS apps. Use when designing iOS interfaces, implementing SwiftUI views, or ensuring apps follow Apple's design principles.",
+      "when_to_use": "When designing iOS interfaces, SwiftUI view hierarchies, navigation stacks, sheets, Dynamic Type, or Apple Human Interface Guidelines compliance.",
+      "why_useful": "Preserves authentic iOS ergonomics, gesture expectations, and accessibility traits instead of web-styled clones.",
+      "roles": [
+        "app_designer",
+        "native_app_engineer"
+      ],
+      "relative_path": ".agents/skills/mobile-ios-design/SKILL.md"
+    },
+    {
+      "id": "monid",
+      "category": "vendored",
+      "description": "Work with the pinned Monid open-source connector layer (`tools/web-ecosystem/monid`: declarative TypeScript `defineProvider`/`defineEndpoint` schemas, compiler, and fixture-replayed sealed-unit engine across 38+ external providers) and Monid's owner-budget-gated `discover`/`inspect`/`run` workflow for web search, scraping, SEO, enrichment, reviews, and media APIs.",
+      "when_to_use": "When inspecting or authoring declarative Monid API connectors in tools/web-ecosystem/monid, running fixture-replayed connector tests, or running owner-approved external data discovery, SEO, scraping, enrichment, or research endpoints via Monid.",
+      "why_useful": "Unifies 38+ external data and AI provider connectors behind deterministic sealed-unit schemas and rate cards while enforcing owner-budget, zero-secret, and Autonomy Mode boundaries.",
+      "roles": [
+        "backend_engineer",
+        "growth_strategist",
+        "product_analyst",
+        "studio_curator",
+        "ux_researcher"
+      ],
+      "relative_path": ".agents/skills/monid/SKILL.md"
+    },
+    {
+      "id": "monetization-designer",
+      "category": "role",
+      "description": "Designs pricing and monetization for web and apps: plans and packaging, value metrics, pricing pages, free trials, paywalls, checkout and upgrade flows, cancellation paths, and transparent, consumer-law-compliant offers.",
+      "when_to_use": "When designing pricing tiers, value metrics, free trials, paywalls, upgrade/checkout flows, or transparent cancellation paths.",
+      "why_useful": "Balances sustainable conversion with consumer-law compliance and clear total-price presentation.",
+      "roles": [
+        "monetization_designer"
+      ],
+      "relative_path": ".agents/skills/monetization-designer/SKILL.md"
+    },
+    {
+      "id": "motion-designer",
+      "category": "role",
+      "description": "Designs interaction motion for web and apps: transitions, micro-interactions, gestures, loading choreography, motion tokens, and reduced-motion alternatives, built on compositor-friendly properties.",
+      "when_to_use": "When designing page/view transitions, micro-interactions, gestures, loading choreography, motion tokens, and prefers-reduced-motion alternatives.",
+      "why_useful": "Keeps motion purposeful, GPU-composited (transform/opacity), and accessible across browsers and devices.",
+      "roles": [
+        "motion_designer"
+      ],
+      "relative_path": ".agents/skills/motion-designer/SKILL.md"
+    },
+    {
+      "id": "native-app-engineer",
+      "category": "role",
+      "description": "Builds iOS, Android, and desktop apps: Swift/SwiftUI, Kotlin/Jetpack Compose, React Native/Expo, Flutter, Tauri/Electron; navigation, offline storage and sync, push notifications, deep links, permissions, platform accessibility, and store builds.",
+      "when_to_use": "When implementing iOS, Android, or desktop apps in SwiftUI, Jetpack Compose, Expo/React Native, Flutter, or Tauri/Electron with offline sync, push, deep links, and native permissions.",
+      "why_useful": "Builds reliable native and cross-platform clients grounded in platform APIs, device testing, and store compliance.",
+      "roles": [
+        "native_app_engineer"
+      ],
+      "relative_path": ".agents/skills/native-app-engineer/SKILL.md"
+    },
+    {
+      "id": "nodejs-backend-patterns",
+      "category": "vendored",
+      "description": "Build production-ready Node.js backend services with Express/Fastify, implementing middleware patterns, error handling, authentication, database integration, and API design best practices. Use when creating Node.js servers, REST APIs, GraphQL backends, or microservices architectures.",
+      "when_to_use": "When structuring Node.js/TypeScript backend services (Express, Fastify, Hono) with clean middleware, validation, error handling, auth, and DB integration.",
+      "why_useful": "Establishes maintainable, production-tested Node.js service patterns with predictable observability and security.",
+      "roles": [
+        "account_engineer",
+        "backend_engineer"
+      ],
+      "relative_path": ".agents/skills/nodejs-backend-patterns/SKILL.md"
+    },
+    {
+      "id": "pci-compliance",
+      "category": "vendored",
+      "description": "Implement PCI DSS compliance requirements for secure handling of payment card data and payment systems. Use when securing payment processing, achieving PCI compliance, or implementing payment card security measures.",
+      "when_to_use": "When designing payment capture, tokenization, webhook handling, or checkout infrastructure subject to PCI DSS v4.0.1.",
+      "why_useful": "Minimizes cardholder data scope via hosted fields/elements and verifiable payment security controls.",
+      "roles": [
+        "commerce_engineer",
+        "security_engineer"
+      ],
+      "relative_path": ".agents/skills/pci-compliance/SKILL.md"
+    },
+    {
+      "id": "planner",
+      "category": "core",
+      "description": "Create a self-contained, file-disjoint, mutation-verified plan.md after intent alignment, reviewed cold by a fresh sub-agent before clearing context for a fresh Lead session.",
+      "when_to_use": "When planning any task touching >=3 files, crossing architectural layers, altering shared schemas or build configs, or executing multi-checkpoint refactors.",
+      "why_useful": "Produces self-contained, file-disjoint, mutation-verified execution plans that cold workers and fresh Lead sessions can run safely.",
+      "roles": [
+        "app_designer",
+        "production_orchestrator",
+        "studio_curator",
+        "web_designer"
+      ],
+      "relative_path": ".agents/skills/planner/SKILL.md"
+    },
+    {
+      "id": "policy-analyst",
+      "category": "role",
+      "description": "Privacy, legal, and platform-policy analysis for web and apps: GDPR/UK GDPR/CCPA, cookie consent and ePrivacy, COPPA, accessibility law (ADA, EAA), App Store and Google Play rules, store privacy labels, and open-source license compliance.",
+      "when_to_use": "When reviewing GDPR/UK GDPR/CCPA privacy obligations, cookie consent, COPPA, ADA/EAA accessibility law, App Store/Play policies, store privacy labels, or OSS licenses.",
+      "why_useful": "Prevents launch blockers and compliance liabilities before external assets, data collection, or monetization ship.",
+      "roles": [
+        "policy_analyst"
+      ],
+      "relative_path": ".agents/skills/policy-analyst/SKILL.md"
+    },
+    {
+      "id": "product-analyst",
+      "category": "role",
+      "description": "Owns product analytics and experimentation: tracking plans, consent-gated privacy-safe instrumentation, funnels, activation and retention cohorts, A/B test design and analysis, and guardrail metrics for web and apps.",
+      "when_to_use": "When authoring tracking plans, consent-gated PII-free instrumentation, activation/retention cohorts, A/B experiments, or guardrail KPIs.",
+      "why_useful": "Grounds product and design decisions in privacy-safe telemetry and statistically sound experiment specs.",
+      "roles": [
+        "product_analyst"
+      ],
+      "relative_path": ".agents/skills/product-analyst/SKILL.md"
+    },
+    {
+      "id": "production-orchestrator",
+      "category": "role",
+      "description": "Default first-call operational orchestrator for the web & app studio: prompt triage, head routing (web_designer vs app_designer), 4-pod wave scheduling, write-glob lock serialization, delegation briefs, and Default-FAIL handoff verification.",
+      "when_to_use": "As the default first call to triage requests, route to web_designer or app_designer, serialize overlapping write_globs across 4 pods, generate briefs with toolkit_on_demand, and verify Default-FAIL handoffs.",
+      "why_useful": "Prevents multi-agent conflicts, self-certification, and context bloat through deterministic wave orchestration.",
+      "roles": [
+        "production_orchestrator"
+      ],
+      "relative_path": ".agents/skills/production-orchestrator/SKILL.md"
+    },
+    {
+      "id": "qa-lead",
+      "category": "role",
+      "description": "Independent QA authority for web and apps: risk-based test strategy, release checklists, defect triage, usability panel coordination, and evidence-based milestone sign-off.",
+      "when_to_use": "When defining risk-based test strategies, coordinating the 3-persona usability panel, triaging defects, or issuing independent milestone release readiness sign-off.",
+      "why_useful": "Provides an independent read-only quality gate backed by reproducible test and usability evidence.",
+      "roles": [
+        "qa_lead"
+      ],
+      "relative_path": ".agents/skills/qa-lead/SKILL.md"
+    },
+    {
+      "id": "react-native-architecture",
+      "category": "vendored",
+      "description": "Build production React Native apps with Expo, navigation, native modules, offline sync, and cross-platform patterns. Use when developing mobile apps, implementing native integrations, or architecting React Native projects.",
+      "when_to_use": "When architecting Expo/React Native apps covering navigation, native modules, offline persistence, performance profiling, and cross-platform structure.",
+      "why_useful": "Avoids bridge bottlenecks, navigation pitfalls, and fragile native build setups in React Native codebases.",
+      "roles": [
+        "native_app_engineer"
+      ],
+      "relative_path": ".agents/skills/react-native-architecture/SKILL.md"
+    },
+    {
+      "id": "release-engineer",
+      "category": "role",
+      "description": "Owns environments, deployments, and releases for web and apps: preview deploys, hosting and CDN, infrastructure as code, mobile signing and store submission, feature flags, staged rollouts, monitoring, and rollback.",
+      "when_to_use": "When configuring environments, preview deployments, hosting/CDN, IaC, mobile signing/notarization, store submissions, feature flags, staged rollouts, or rollback runbooks.",
+      "why_useful": "Makes deployments repeatable, observable, and safely reversible across web and app stores.",
+      "roles": [
+        "release_engineer"
+      ],
+      "relative_path": ".agents/skills/release-engineer/SKILL.md"
+    },
+    {
+      "id": "security-engineer",
+      "category": "role",
+      "description": "Application security for web and apps: STRIDE threat modeling, OWASP ASVS/Top 10 and MASVS reviews, auth and session hardening, CSP and headers, secrets management, dependency and supply-chain risk, and incident readiness.",
+      "when_to_use": "When conducting STRIDE threat models, OWASP ASVS/MASVS audits, auth/session hardening, CSP/security header checks, secret hygiene, or dependency/MCP supply-chain reviews.",
+      "why_useful": "Enforces independent read-only security sign-off on auth, billing, uploads, webhooks, and external tooling.",
+      "roles": [
+        "security_engineer"
+      ],
+      "relative_path": ".agents/skills/security-engineer/SKILL.md"
+    },
+    {
+      "id": "seo",
+      "category": "vendored",
+      "description": "Optimize for search engine visibility and ranking. Use when asked to \"improve SEO\", \"optimize for search\", \"fix meta tags\", \"add structured data\", \"sitemap optimization\", or \"search engine optimization\".",
+      "when_to_use": "When optimizing technical SEO, metadata, canonical URLs, Open Graph tags, schema.org structured data, sitemaps, or crawlability.",
+      "why_useful": "Maximizes organic discoverability and accurate search/social previews without harming page performance.",
+      "roles": [
+        "content_designer",
+        "growth_strategist",
+        "web_designer"
+      ],
+      "relative_path": ".agents/skills/seo/SKILL.md"
+    },
+    {
+      "id": "skill-creator",
+      "category": "vendored",
+      "description": "Create new skills, modify and improve existing skills, and measure skill performance. Use when users want to create a skill from scratch, edit, or optimize an existing skill, run evals to test a skill, benchmark skill performance with variance analysis, or optimize a skill's description for better triggering accuracy.",
+      "when_to_use": "When creating a new studio skill, refining an existing SKILL.md, or benchmarking skill trigger accuracy and workflow quality.",
+      "why_useful": "Produces concise, progressive-disclosure skills that pass repository invariants and trigger reliably.",
+      "roles": [
+        "app_designer",
+        "studio_curator",
+        "web_designer"
+      ],
+      "relative_path": ".agents/skills/skill-creator/SKILL.md"
+    },
+    {
+      "id": "skill-scout",
+      "category": "core",
+      "description": "Capability-gap workflow for when a task is not covered by any existing studio skill. Checks local `.agents/skills/` coverage first, then searches the skills.sh open Agent Skills directory, pulls registry security audits, quarantine-inspects the best candidate (license, static safety, maturity cooldown), and either reads it as one-off untrusted reference or hands it to `studio_curator` for gated vendoring. Use when no local skill fits a request, when asked to \"find a skill for X\", browse skills.sh, or import an external skill. Not for refreshing already-vendored skills (`studio-curator`) or authoring a skill from scratch (`skill-creator`).",
+      "when_to_use": "When no local workspace skill covers a task and you need to discover, audit, and quarantine-inspect external skills before referencing or vendoring them.",
+      "why_useful": "Prevents ad-hoc improvisation and supply-chain risks by gating external skill adoption on license and safety checks.",
+      "roles": [
+        "app_designer",
+        "production_orchestrator",
+        "studio_curator",
+        "web_designer"
+      ],
+      "relative_path": ".agents/skills/skill-scout/SKILL.md"
+    },
+    {
+      "id": "stripe-best-practices",
+      "category": "vendored",
+      "description": "Guides Stripe integration decisions across development and test environment planning (separate sandboxes vs the shared test mode sandbox), API selection (Checkout Sessions vs PaymentIntents), Connect platform setup (Accounts v2, controller properties), billing/subscriptions, tax and registrations (Stripe Tax, automatic_tax, product tax codes), Treasury financial accounts, integration options (Checkout, Payment Element), migrating from deprecated Stripe APIs, and security best practices (API key management, API key permissions, webhooks, OAuth). Use when planning, building, modifying, testing, or reviewing any Stripe integration, including choosing a development environment, accepting payments, building marketplaces, integrating Stripe, processing payments, setting up subscriptions, collecting sales tax, VAT, or GST, creating connected accounts, or implementing secure key handling.",
+      "when_to_use": "When planning, building, or reviewing Stripe Checkout Sessions, PaymentIntents, Subscriptions, Connect marketplaces, Stripe Tax, or webhook security.",
+      "why_useful": "Aligns Stripe integrations with current APIs, idempotency keys, webhook signature verification, and tax rules.",
+      "roles": [
+        "commerce_engineer"
+      ],
+      "relative_path": ".agents/skills/stripe-best-practices/SKILL.md"
+    },
+    {
+      "id": "studio-curator",
+      "category": "role",
+      "description": "Keeps the web & app studio's agents, skills, model routing, MCP bridges, CI pins, and linked tooling repos current, license-clean, and supply-chain safe, outside `product/`.",
+      "when_to_use": "When auditing or updating studio agents, skills, model_catalog.json, .gemini/settings.json, .agents/plugins/*, studio/toolkit_catalog.json, tools/web-ecosystem/manifest.json, CI pins, or wiki docs.",
+      "why_useful": "Keeps studio infrastructure synchronized, license-clean, pinned to verified commits, and drift-free outside product/.",
+      "roles": [
+        "studio_curator"
+      ],
+      "relative_path": ".agents/skills/studio-curator/SKILL.md"
+    },
+    {
+      "id": "supabase-postgres-best-practices",
+      "category": "vendored",
+      "description": "Postgres best practices maintained by Supabase, for Postgres running anywhere. Load this skill BEFORE writing or changing anything that lives in a Postgres database: creating or altering tables and columns (including choosing column types), schema design, migrations and declarative schema files, RLS policies and the tests that verify them, indexes, triggers, database functions, queues and scheduled jobs (pg_cron, pgmq), vector/semantic search (pgvector), and restoring dumps (pg_restore) or importing data. Also load it when diagnosing slow queries, high CPU, timeouts, EXPLAIN plans, connection exhaustion, locking, bloat, or rows visible to the wrong user or tenant. This is not just a performance guide \u2014 schema, migration, security, and SQL authoring tasks need these rules too, even for a one-column change or a single query.",
+      "when_to_use": "Before creating or modifying Postgres schemas, migrations, indexes, Row Level Security (RLS) policies, functions, queues, or troubleshooting slow queries.",
+      "why_useful": "Prevents data-leak RLS flaws, lock-heavy migrations, and query bottlenecks in any Postgres database.",
+      "roles": [
+        "account_engineer",
+        "backend_engineer",
+        "commerce_engineer"
+      ],
+      "relative_path": ".agents/skills/supabase-postgres-best-practices/SKILL.md"
+    },
+    {
+      "id": "test-automation-engineer",
+      "category": "role",
+      "description": "Builds automated quality gates for web and apps: Playwright/Cypress E2E, Maestro/Detox/XCUITest/Espresso mobile flows, visual regression, axe-core accessibility checks, performance smoke tests, and flaky-test management.",
+      "when_to_use": "When building Playwright/Cypress web E2E suites, Maestro/Detox/XCUITest/Espresso mobile tests, visual regression gates, axe-core checks, or flaky-test fixes.",
+      "why_useful": "Turns acceptance criteria into deterministic, CI-enforced automated quality gates.",
+      "roles": [
+        "test_automation_engineer"
+      ],
+      "relative_path": ".agents/skills/test-automation-engineer/SKILL.md"
+    },
+    {
+      "id": "ui-designer",
+      "category": "role",
+      "description": "Designs and builds the UI system for web and apps: W3C design tokens, component library, typography and color scales, layout grids, every component state, responsive and platform variants, and accessible interaction patterns.",
+      "when_to_use": "When designing W3C design tokens, component libraries, typography/color scales, responsive grids, complete interactive states, and accessible UI patterns.",
+      "why_useful": "Establishes a single cross-platform visual language with verified contrast and complete state coverage.",
+      "roles": [
+        "ui_designer"
+      ],
+      "relative_path": ".agents/skills/ui-designer/SKILL.md"
+    },
+    {
+      "id": "unslop-anything",
+      "category": "vendored",
+      "description": "Find and fix AI-generated, vibe-coded, or template-looking UI and UX across mobile apps (SwiftUI, UIKit, Jetpack Compose, Android XML, React Native, Expo, Flutter, Ionic, Capacitor, NativeScript) and web apps/sites (React, Next.js, Vue, Nuxt, Svelte, Astro, Angular, HTML/CSS, Tailwind) with a zero-dependency 33-rule static detector (vendored & security-hardened from erkamyaman/unslop-anything v3.3.1).",
+      "when_to_use": "When detecting and fixing AI-generated, vibe-coded, or template-looking UI/UX across web (React, Next.js, Vue, Svelte, Astro, Tailwind) and mobile (SwiftUI, Compose, RN, Flutter).",
+      "why_useful": "Provides a zero-dependency 33-rule static detector and remediation rubric to remove generic UI patterns.",
+      "roles": [
+        "app_designer",
+        "native_app_engineer",
+        "ui_designer"
+      ],
+      "relative_path": ".agents/skills/unslop-anything/SKILL.md"
+    },
+    {
+      "id": "usability-tester-accessibility",
+      "category": "role",
+      "description": "Accessibility usability tester persona for websites and apps: completes tasks keyboard-only, with screen readers (VoiceOver, NVDA, TalkBack), 200-400% zoom, reduced motion, high contrast, and color-vision filters.",
+      "when_to_use": "When testing flows keyboard-only, with screen readers (VoiceOver, NVDA, TalkBack), at 200-400% zoom, with reduced motion, high contrast, or color-vision filters.",
+      "why_useful": "Surfaces real assistive-technology barriers missed by automated linters alone and outputs structured usability reports.",
+      "roles": [
+        "usability_tester_accessibility"
+      ],
+      "relative_path": ".agents/skills/usability-tester-accessibility/SKILL.md"
+    },
+    {
+      "id": "usability-tester-chaos-breaker",
+      "category": "role",
+      "description": "Adversarial usability tester persona for websites and apps: hunts broken states, race conditions, hostile input, navigation traps, offline and permission edge cases, and data-loss bugs.",
+      "when_to_use": "When stress-testing flows with hostile inputs, rapid double-submits, back/forward navigation traps, offline drops, expired sessions, or denied permissions.",
+      "why_useful": "Exposes race conditions, broken states, and data-loss edge cases before users hit them in production.",
+      "roles": [
+        "usability_tester_chaos_breaker"
+      ],
+      "relative_path": ".agents/skills/usability-tester-chaos-breaker/SKILL.md"
+    },
+    {
+      "id": "usability-tester-newcomer",
+      "category": "role",
+      "description": "Blind first-run usability tester persona for websites and apps: attempts onboarding and core tasks with no prior knowledge and reports confusion, jargon, missing feedback, and drop-off points.",
+      "when_to_use": "When running blind first-run usability sessions on onboarding and core tasks with zero prior context.",
+      "why_useful": "Pinpoints jargon, unclear calls to action, missing feedback, and first-5-minute drop-off friction.",
+      "roles": [
+        "usability_tester_newcomer"
+      ],
+      "relative_path": ".agents/skills/usability-tester-newcomer/SKILL.md"
+    },
+    {
+      "id": "ux-researcher",
+      "category": "role",
+      "description": "Plans and runs UX research for web and apps: discovery interviews, usability testing, card sorting and tree testing, journey mapping, surveys, and accessibility-informed recommendations.",
+      "when_to_use": "When planning or synthesizing discovery interviews, usability studies, card sorting, tree testing, journey maps, or accessibility-informed UX research.",
+      "why_useful": "Grounds information architecture and interaction decisions in user evidence instead of internal assumptions.",
+      "roles": [
+        "ux_researcher"
+      ],
+      "relative_path": ".agents/skills/ux-researcher/SKILL.md"
+    },
+    {
+      "id": "web-app-stack",
+      "category": "core",
+      "description": "Shared workflow for choosing and scaffolding the right web or app stack (static site, content site, SaaS web app, PWA, Expo/React Native, Flutter, native, Tauri/Electron) with TypeScript, linting, testing, CI, and quality budgets wired in from the first commit.",
+      "when_to_use": "When choosing and scaffolding a new web or app stack (static site, SaaS web app, PWA, Expo/RN, Flutter, native, Tauri/Electron) with TypeScript, linting, testing, CI, and budgets.",
+      "why_useful": "Wires quality gates, type safety, and performance budgets from the first commit under product/.",
+      "roles": [
+        "frontend_engineer"
+      ],
+      "relative_path": ".agents/skills/web-app-stack/SKILL.md"
+    },
+    {
+      "id": "web-design-guidelines",
+      "category": "vendored",
+      "description": "Review UI code for Vercel Web Interface Guidelines compliance covering accessibility, focus states, forms, animation, typography, content handling, touch, safe areas, dark mode, i18n, and anti-patterns.",
+      "when_to_use": "When reviewing UI code against Vercel Web Interface Guidelines for focus states, forms, typography, touch targets, safe areas, dark mode, i18n, and interaction anti-patterns.",
+      "why_useful": "Catches subtle frontend ergonomics and polish defects during UI implementation and code review.",
+      "roles": [
+        "ui_designer"
+      ],
+      "relative_path": ".agents/skills/web-design-guidelines/SKILL.md"
+    },
+    {
+      "id": "web-designer",
+      "category": "role",
+      "description": "Head web designer for websites and browser-first web apps: product vision, audience and jobs-to-be-done, information architecture, design direction, Design Razor and Cut Order, web performance/accessibility/SEO budgets, and evidence-based M0-M6 gate verdicts.",
+      "when_to_use": "When owning product vision, IA, design direction, Design Razor/Cut Order, Core Web Vitals/accessibility/SEO budgets, and M0-M6 gate verdicts for websites and web apps.",
+      "why_useful": "Holds web surfaces to measurable quality gates and routes complex web/3D experiences with disciplined scope control.",
+      "roles": [
+        "web_designer"
+      ],
+      "relative_path": ".agents/skills/web-designer/SKILL.md"
+    },
+    {
+      "id": "web-perf",
+      "category": "vendored",
+      "description": "Audit, diagnose, or optimize website loading and interaction performance, Core Web Vitals, and Lighthouse performance scores.",
+      "when_to_use": "When auditing or optimizing page load waterfalls, caching/CDN strategy, bundle splitting, rendering bottlenecks, or Lighthouse performance scores.",
+      "why_useful": "Cuts time-to-interactive and network payload overhead using browser and edge performance best practices.",
+      "roles": [
+        "frontend_engineer",
+        "release_engineer",
+        "test_automation_engineer"
+      ],
+      "relative_path": ".agents/skills/web-perf/SKILL.md"
+    },
+    {
+      "id": "web-quality-audit",
+      "category": "vendored",
+      "description": "Run an evidence-led web quality audit covering performance, accessibility, SEO, best practices, and agentic browsing. Use when asked to \"audit my site\", \"review web quality\", \"run lighthouse audit\", \"check page quality\", or \"optimize my website\".",
+      "when_to_use": "When conducting comprehensive evidence-led web quality audits spanning performance, accessibility, SEO, best practices, and agentic browsing readiness.",
+      "why_useful": "Produces prioritized, verifiable audit findings ready for M4/M5 gate review.",
+      "roles": [
+        "growth_strategist",
+        "qa_lead",
+        "web_designer"
+      ],
+      "relative_path": ".agents/skills/web-quality-audit/SKILL.md"
+    },
+    {
+      "id": "webapp-testing",
+      "category": "vendored",
+      "description": "Toolkit for interacting with and testing local web applications using Playwright. Supports verifying frontend functionality, debugging UI behavior, capturing browser screenshots, and viewing browser logs.",
+      "when_to_use": "When interacting with and testing local web applications via Playwright to verify frontend behavior, capture screenshots, and inspect console/network logs.",
+      "why_useful": "Delivers live browser verification artifacts instead of static code inspection alone.",
+      "roles": [
+        "frontend_engineer",
+        "qa_lead",
+        "test_automation_engineer",
+        "ui_designer",
+        "usability_tester_accessibility",
+        "usability_tester_chaos_breaker",
+        "usability_tester_newcomer",
+        "ux_researcher"
+      ],
+      "relative_path": ".agents/skills/webapp-testing/SKILL.md"
+    }
+  ],
+  "ecosystem_tools": [
+    {
+      "id": "web-quality-skills",
+      "category": "agent_skills",
+      "spdx_license": "MIT",
+      "never_ship_in_product": true,
+      "shipping_boundary": "authoring_and_agent_instructions_only",
+      "upstream": "https://github.com/addyosmani/web-quality-skills",
+      "pinned_commit": "afa8da942115f2961fdbfa80807ea0b232ff6c00",
+      "skills": [
+        "accessibility",
+        "core-web-vitals",
+        "seo",
+        "web-quality-audit"
+      ],
+      "when_to_use": "When inspecting upstream Lighthouse-aligned web quality skill references or refreshing vendored accessibility, core-web-vitals, seo, and web-quality-audit skills.",
+      "why_useful": "Provides pinned upstream reference implementations for web performance, a11y, and SEO audits outside product/.",
+      "roles": [
+        "frontend_engineer",
+        "growth_strategist",
+        "qa_lead",
+        "studio_curator",
+        "ui_designer",
+        "usability_tester_accessibility"
+      ],
+      "relative_path": "tools/web-ecosystem/web-quality-skills"
+    },
+    {
+      "id": "anthropics-skills",
+      "category": "agent_skills",
+      "spdx_license": "Apache-2.0",
+      "never_ship_in_product": true,
+      "shipping_boundary": "authoring_and_agent_instructions_only",
+      "upstream": "https://github.com/anthropics/skills",
+      "pinned_commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+      "skills": [
+        "mcp-builder",
+        "skill-creator",
+        "webapp-testing"
+      ],
+      "when_to_use": "When consulting upstream Anthropic reference patterns for MCP servers, skill authoring, or Playwright testing helpers during curation or complex audits.",
+      "why_useful": "Anchors vendored mcp-builder, skill-creator, and webapp-testing skills to an audited Apache-2.0 commit.",
+      "roles": [
+        "studio_curator",
+        "test_automation_engineer"
+      ],
+      "relative_path": "tools/web-ecosystem/anthropics-skills"
+    },
+    {
+      "id": "supabase-agent-skills",
+      "category": "agent_skills",
+      "spdx_license": "MIT",
+      "never_ship_in_product": true,
+      "shipping_boundary": "authoring_and_agent_instructions_only",
+      "upstream": "https://github.com/supabase/agent-skills",
+      "pinned_commit": "c9be0e931b7930f7d02126d04774d904c381e7d7",
+      "skills": [
+        "supabase-postgres-best-practices"
+      ],
+      "when_to_use": "When inspecting detailed upstream Postgres rules, RLS templates, and query optimization references behind supabase-postgres-best-practices.",
+      "why_useful": "Supplies battle-tested Postgres modeling and security patterns pinned to a known MIT commit.",
+      "roles": [
+        "account_engineer",
+        "backend_engineer",
+        "security_engineer",
+        "studio_curator"
+      ],
+      "relative_path": "tools/web-ecosystem/supabase-agent-skills"
+    },
+    {
+      "id": "wshobson-agents",
+      "category": "agent_skills",
+      "spdx_license": "MIT",
+      "never_ship_in_product": true,
+      "shipping_boundary": "authoring_and_agent_instructions_only",
+      "upstream": "https://github.com/wshobson/agents",
+      "pinned_commit": "c96b5f6552dba32e4492307493ee613581430715",
+      "skills": [
+        "mobile-ios-design",
+        "nodejs-backend-patterns",
+        "pci-compliance",
+        "react-native-architecture"
+      ],
+      "when_to_use": "When consulting upstream mobile iOS, React Native, Node.js backend, or PCI compliance skill references or refreshing vendored copies.",
+      "why_useful": "Backs four domain-specialist vendored skills with a curated, SHA-pinned MIT upstream source.",
+      "roles": [
+        "app_designer",
+        "backend_engineer",
+        "commerce_engineer",
+        "native_app_engineer",
+        "studio_curator"
+      ],
+      "relative_path": "tools/web-ecosystem/wshobson-agents"
+    },
+    {
+      "id": "cloudflare-skills",
+      "category": "agent_skills",
+      "spdx_license": "Apache-2.0",
+      "never_ship_in_product": true,
+      "shipping_boundary": "authoring_and_agent_instructions_only",
+      "upstream": "https://github.com/cloudflare/skills",
+      "pinned_commit": "ff191de7d903788eceaf516a514ae7d3b56b924a",
+      "skills": [
+        "web-perf"
+      ],
+      "when_to_use": "When reviewing upstream edge-caching, Workers, and web performance guidance backing the vendored web-perf skill.",
+      "why_useful": "Keeps web performance and edge deployment playbooks aligned with pinned Apache-2.0 upstream guidance.",
+      "roles": [
+        "frontend_engineer",
+        "release_engineer",
+        "studio_curator"
+      ],
+      "relative_path": "tools/web-ecosystem/cloudflare-skills"
+    },
+    {
+      "id": "stripe-ai",
+      "category": "agent_skills",
+      "spdx_license": "MIT",
+      "never_ship_in_product": true,
+      "shipping_boundary": "authoring_and_agent_instructions_only",
+      "upstream": "https://github.com/stripe/ai",
+      "pinned_commit": "cfaab55a397fab873b2899f5b430bcf3527909c7",
+      "skills": [
+        "stripe-best-practices"
+      ],
+      "when_to_use": "When verifying upstream Stripe integration guidance or refreshing vendored stripe-best-practices rules for Checkout, Billing, Connect, and Tax.",
+      "why_useful": "Ensures payment and marketplace integrations reflect Stripe's official SHA-pinned best practices.",
+      "roles": [
+        "commerce_engineer",
+        "studio_curator"
+      ],
+      "relative_path": "tools/web-ecosystem/stripe-ai"
+    },
+    {
+      "id": "playwright-mcp",
+      "category": "mcp_server",
+      "spdx_license": "Apache-2.0",
+      "never_ship_in_product": true,
+      "shipping_boundary": "authoring_and_internal_qa_only",
+      "upstream": "https://github.com/microsoft/playwright-mcp",
+      "pinned_commit": "5acc195d2e4ebb9283d3465e765082bbb7a6544c",
+      "skills": [],
+      "when_to_use": "When inspecting the pinned Microsoft Playwright MCP server source, flags, or tool surface used by the playwright MCP bridge.",
+      "why_useful": "Provides reproducible local browser automation and accessibility-tree inspection semantics pinned to Apache-2.0.",
+      "roles": [
+        "frontend_engineer",
+        "studio_curator",
+        "test_automation_engineer",
+        "usability_tester_accessibility",
+        "usability_tester_chaos_breaker",
+        "usability_tester_newcomer",
+        "web_designer"
+      ],
+      "relative_path": "tools/web-ecosystem/playwright-mcp"
+    },
+    {
+      "id": "chrome-devtools-mcp",
+      "category": "mcp_server",
+      "spdx_license": "Apache-2.0",
+      "never_ship_in_product": true,
+      "shipping_boundary": "authoring_and_internal_qa_only",
+      "upstream": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "pinned_commit": "8760ae04211ee3128506dde3dc5b27fc8f97d21b",
+      "skills": [],
+      "when_to_use": "When inspecting the pinned Chrome DevTools MCP server source or debugging trace/network/console tool behavior.",
+      "why_useful": "Supports deep Core Web Vitals traces, network waterfalls, and isolated Chromium inspection.",
+      "roles": [
+        "frontend_engineer",
+        "studio_curator",
+        "web_designer"
+      ],
+      "relative_path": "tools/web-ecosystem/chrome-devtools-mcp"
+    },
+    {
+      "id": "mobile-mcp",
+      "category": "mcp_server",
+      "spdx_license": "Apache-2.0",
+      "never_ship_in_product": true,
+      "shipping_boundary": "authoring_and_internal_qa_only",
+      "upstream": "https://github.com/mobile-next/mobile-mcp",
+      "pinned_commit": "d1e946953e533dfa047932b2b1b998fe944323e7",
+      "skills": [],
+      "when_to_use": "When inspecting the pinned Mobile MCP server source for iOS Simulator and Android Emulator interaction commands.",
+      "why_useful": "Enables reliable device-level mobile UI inspection and tap automation when the opt-in mobile-mcp plugin is enabled.",
+      "roles": [
+        "app_designer",
+        "native_app_engineer",
+        "studio_curator",
+        "test_automation_engineer",
+        "usability_tester_accessibility",
+        "usability_tester_chaos_breaker"
+      ],
+      "relative_path": "tools/web-ecosystem/mobile-mcp"
+    },
+    {
+      "id": "lighthouse",
+      "category": "quality_oracle",
+      "spdx_license": "Apache-2.0",
+      "never_ship_in_product": true,
+      "shipping_boundary": "dev_dependency_via_package_manager",
+      "upstream": "https://github.com/GoogleChrome/lighthouse",
+      "pinned_commit": "ed5eb559f5bb2422df28ec5f80766909acc3a460",
+      "skills": [],
+      "when_to_use": "When checking Lighthouse audit definitions, scoring weights, or lab oracle rules alongside web_quality_pipeline audits.",
+      "why_useful": "Serves as the pinned lab oracle reference for performance, accessibility, SEO, and PWA quality gates.",
+      "roles": [
+        "ci_expert",
+        "frontend_engineer",
+        "growth_strategist",
+        "qa_lead",
+        "studio_curator"
+      ],
+      "relative_path": "tools/web-ecosystem/lighthouse"
+    },
+    {
+      "id": "axe-core",
+      "category": "quality_oracle",
+      "spdx_license": "MPL-2.0",
+      "never_ship_in_product": true,
+      "shipping_boundary": "dev_dependency_via_package_manager",
+      "upstream": "https://github.com/dequelabs/axe-core",
+      "pinned_commit": "32d9bd503128d4b52d818ca89140c1debe5d70d5",
+      "skills": [],
+      "when_to_use": "When verifying WCAG 2.2 rule definitions or @axe-core/playwright assertions during accessibility testing and remediation.",
+      "why_useful": "Provides the canonical MPL-2.0 accessibility rule engine reference (installed in products via package manager only).",
+      "roles": [
+        "studio_curator",
+        "test_automation_engineer",
+        "ui_designer",
+        "usability_tester_accessibility"
+      ],
+      "relative_path": "tools/web-ecosystem/axe-core"
+    },
+    {
+      "id": "web-vitals",
+      "category": "runtime_library",
+      "spdx_license": "Apache-2.0",
+      "never_ship_in_product": true,
+      "shipping_boundary": "runtime_via_package_manager_with_notice",
+      "upstream": "https://github.com/GoogleChrome/web-vitals",
+      "pinned_commit": "94b3b4bced9d63b4ff6bfb8290bf1f505daa00bb",
+      "skills": [],
+      "when_to_use": "When aligning Real User Monitoring (RUM) instrumentation for LCP, INP, and CLS with Google's official metric definitions.",
+      "why_useful": "Ensures product telemetry matches CrUX/web-vitals calculation semantics (installed in products via package manager with notice).",
+      "roles": [
+        "frontend_engineer",
+        "product_analyst",
+        "studio_curator"
+      ],
+      "relative_path": "tools/web-ecosystem/web-vitals"
+    },
+    {
+      "id": "monid",
+      "category": "agent_tools",
+      "spdx_license": "MIT",
+      "never_ship_in_product": true,
+      "shipping_boundary": "authoring_and_agent_tooling_only",
+      "upstream": "https://github.com/monid-ai/monid",
+      "pinned_commit": "210ad135e6cad93174aa8c0f1a0ba847f72a3dbc",
+      "skills": [
+        "monid"
+      ],
+      "when_to_use": "When inspecting or authoring declarative TypeScript provider/endpoint connectors, running sealed-unit fixture replay tests, or executing local vendor-key connector calls via Deno in tools/web-ecosystem/monid.",
+      "why_useful": "Provides a SHA-pinned MIT connector framework, RFC-8785 deterministic compiler, and 38+ provider definitions strictly outside product/.",
+      "roles": [
+        "backend_engineer",
+        "growth_strategist",
+        "product_analyst",
+        "studio_curator",
+        "ux_researcher"
+      ],
+      "relative_path": "tools/web-ecosystem/monid"
+    }
+  ],
+  "antigravity_mcp_plugins": [
+    {
+      "id": "web-qa-mcp",
+      "enabled_by_default": true,
+      "servers": [
+        "playwright",
+        "chrome_devtools"
+      ],
+      "server_details": {
+        "playwright": {
+          "package": "@playwright/mcp@0.0.86",
+          "args": [
+            "/c",
+            "npx",
+            "-y",
+            "@playwright/mcp@0.0.86",
+            "--headless"
+          ],
+          "roles": [
+            "app_designer",
+            "commerce_engineer",
+            "frontend_engineer",
+            "growth_strategist",
+            "motion_designer",
+            "qa_lead",
+            "test_automation_engineer",
+            "ui_designer",
+            "usability_tester_accessibility",
+            "usability_tester_chaos_breaker",
+            "usability_tester_newcomer",
+            "ux_researcher",
+            "web_designer"
+          ]
+        },
+        "chrome_devtools": {
+          "package": "chrome-devtools-mcp@1.14.0",
+          "args": [
+            "/c",
+            "npx",
+            "-y",
+            "chrome-devtools-mcp@1.14.0",
+            "--headless",
+            "--isolated"
+          ],
+          "roles": [
+            "frontend_engineer",
+            "web_designer"
+          ]
+        }
+      },
+      "when_to_use": "When automating live browser checks, accessibility snapshots, E2E verification, Core Web Vitals traces, network inspection, or console audits in Antigravity on Windows or cross-platform sessions.",
+      "why_useful": "Bundles headless Playwright and isolated Chrome DevTools MCP servers using Windows-safe `cmd /c npx` spawning so browser QA starts cleanly with zero ENOENT/EINVAL crashes.",
+      "roles": [
+        "app_designer",
+        "commerce_engineer",
+        "frontend_engineer",
+        "growth_strategist",
+        "motion_designer",
+        "production_orchestrator",
+        "qa_lead",
+        "studio_curator",
+        "test_automation_engineer",
+        "ui_designer",
+        "usability_tester_accessibility",
+        "usability_tester_chaos_breaker",
+        "usability_tester_newcomer",
+        "ux_researcher",
+        "web_designer"
+      ],
+      "relative_path": ".agents/plugins/web-qa-mcp",
+      "mcp_config_path": ".agents/plugins/web-qa-mcp/mcp_config.json",
+      "enable_hint": "Enabled by default via `.agents/plugins/web-qa-mcp/plugin.json`. Toggle via Antigravity Settings > Plugins or `agy plugin disable web-qa-mcp` / `agy plugin enable web-qa-mcp`."
+    },
+    {
+      "id": "mobile-mcp",
+      "enabled_by_default": false,
+      "servers": [
+        "mobile"
+      ],
+      "server_details": {
+        "mobile": {
+          "package": "@mobilenext/mobile-mcp@1.0.20",
+          "args": [
+            "/c",
+            "npx",
+            "-y",
+            "@mobilenext/mobile-mcp@1.0.20"
+          ],
+          "roles": [
+            "app_designer",
+            "native_app_engineer",
+            "test_automation_engineer",
+            "usability_tester_accessibility",
+            "usability_tester_chaos_breaker"
+          ]
+        }
+      },
+      "when_to_use": "When driving an active iOS Simulator, Android Emulator, or connected physical device for native/Expo/Flutter UI inspection, E2E flows, or mobile usability sessions.",
+      "why_useful": "Ships opt-in disabled (`\"disabled\": true`) so web-only sessions avoid emulator startup stalls and unused MCP tool token overhead, while staying one command away when mobile devices are active.",
+      "roles": [
+        "app_designer",
+        "native_app_engineer",
+        "production_orchestrator",
+        "qa_lead",
+        "studio_curator",
+        "test_automation_engineer",
+        "usability_tester_accessibility",
+        "usability_tester_chaos_breaker"
+      ],
+      "relative_path": ".agents/plugins/mobile-mcp",
+      "mcp_config_path": ".agents/plugins/mobile-mcp/mcp_config.json",
+      "enable_hint": "Disabled by default (`\"disabled\": true`). Enable when an iOS Simulator or Android Emulator is running via Antigravity Settings > Plugins or `agy plugin enable mobile-mcp`."
+    }
+  ],
+  "global_skills_and_clis": [
+    {
+      "id": "demolab",
+      "kind": "global_plugin",
+      "skills": [
+        "deep-research",
+        "gemini-frontend-design"
+      ],
+      "when_to_use": "When running deep multi-agent research (`deep-research`) or crafting brief-tailored web interfaces (`gemini-frontend-design`); workspace copies in `.agents/skills/` take priority when present.",
+      "why_useful": "Provides machine-global research synthesis and frontend craft workflows consistent across workspaces.",
+      "roles": [
+        "account_engineer",
+        "app_designer",
+        "backend_engineer",
+        "brand_designer",
+        "ci_expert",
+        "commerce_engineer",
+        "content_designer",
+        "frontend_engineer",
+        "growth_strategist",
+        "localization_lead",
+        "monetization_designer",
+        "motion_designer",
+        "native_app_engineer",
+        "policy_analyst",
+        "product_analyst",
+        "production_orchestrator",
+        "qa_lead",
+        "release_engineer",
+        "security_engineer",
+        "studio_curator",
+        "test_automation_engineer",
+        "ui_designer",
+        "usability_tester_accessibility",
+        "ux_researcher",
+        "web_designer"
+      ],
+      "relative_path": "global:plugins/demolab"
+    },
+    {
+      "id": "meshoptimizer",
+      "kind": "global_skill_and_cli",
+      "cli": "gltfpack",
+      "cli_version": "1.3",
+      "skills": [
+        "meshoptimizer"
+      ],
+      "presets": {
+        "threejs_ktx2": "gltfpack -i in.glb -o out.glb -cc -kn -km -ke -tc color -tu normal,attrib -tl 2048 -r report.json",
+        "threejs_webp": "gltfpack -i in.glb -o out.glb -cc -kn -km -ke -tw -tl 2048 -r report.json",
+        "threejs_runtime": "GLTFLoader.setMeshoptDecoder(MeshoptDecoder) + KTX2Loader"
+      },
+      "when_to_use": "When building WebGL, Three.js, React Three Fiber, interactive 3D hero sites, or 3D product configurators requiring compressed `.glb` payloads, GPU vertex-cache optimization, KTX2 BasisU (`-tc`/`-tu`) or WebP (`-tw`) textures, and `-r report.json` telemetry.",
+      "why_useful": "Cuts 3D web model download sizes and GPU vertex/overdraw cost dramatically via machine-global `gltfpack` v1.3 on PATH so interactive 3D sites still meet Core Web Vitals and bundle budgets.",
+      "roles": [
+        "app_designer",
+        "brand_designer",
+        "commerce_engineer",
+        "frontend_engineer",
+        "motion_designer",
+        "native_app_engineer",
+        "production_orchestrator",
+        "qa_lead",
+        "release_engineer",
+        "studio_curator",
+        "ui_designer",
+        "web_designer"
+      ],
+      "relative_path": "global:skills/meshoptimizer"
+    },
+    {
+      "id": "blender-*",
+      "kind": "global_skill_bundle",
+      "skill_glob": "blender-*",
+      "skills": [
+        "blender-* (28 Blender 5.3 skills)",
+        "image-to-sculpt",
+        "geometry-script"
+      ],
+      "when_to_use": "When a web site, e-commerce storefront, or app requires bespoke interactive 3D hero assets, 3D product configurators, studio lookdev turntables, or WebGL/Three.js `.glb` models authored or cleaned up in Blender 5.2+/5.3 — including draped garments/curtains or hair grooms via Blender's native XPBD node dynamics (`Cloth Dynamics (Experimental)`, `Hair Dynamics`, `Collider`) or NVIDIA Newton/NeDO GPU cloth (`ac9_cloth_sim`, `newton-blender`) and ZOZO `ppf-contact-solver` baked to static meshes or rigid/skeletal `.glb` (`gltfpack -cc -kn -km -ke`) strictly outside `product/`.",
+      "why_useful": "Unlocks full Blender 5.2+/5.3 modeling, node cloth/hair draping (`blender-simulation`, `blender-clothing`, `blender-hair-grooming`), PBR material, baking, optimization, `blender-asset-qa`, and `blender-export-pipelines` workflows globally without polluting workspace `.agents/skills/` or shipping GPL Blender authoring add-ons into `product/`.",
+      "roles": [
+        "app_designer",
+        "brand_designer",
+        "commerce_engineer",
+        "frontend_engineer",
+        "motion_designer",
+        "production_orchestrator",
+        "studio_curator",
+        "ui_designer",
+        "web_designer"
+      ],
+      "relative_path": "global:skills/blender-*"
+    },
+    {
+      "id": "studio-global-toolkit",
+      "kind": "global_plugin",
+      "skills": [
+        "gamedev-pipeline-router"
+      ],
+      "when_to_use": "At session start across any workspace to check workspace `.agents/skills/`, `.agents/plugins/`, `studio/toolkit_catalog.json`, and machine-global CLIs before authoring ad-hoc tooling; load `gamedev-pipeline-router` only when building interactive WebGL/Three.js/3D or game-pipeline features.",
+      "why_useful": "Enforces cross-project toolkit discovery, workspace-first precedence, and gated on-demand access to 350+ global game-dev/3D skills without bloating general web/app prompts.",
+      "roles": [
+        "account_engineer",
+        "app_designer",
+        "backend_engineer",
+        "brand_designer",
+        "ci_expert",
+        "commerce_engineer",
+        "content_designer",
+        "frontend_engineer",
+        "growth_strategist",
+        "localization_lead",
+        "monetization_designer",
+        "motion_designer",
+        "native_app_engineer",
+        "policy_analyst",
+        "product_analyst",
+        "production_orchestrator",
+        "qa_lead",
+        "release_engineer",
+        "security_engineer",
+        "studio_curator",
+        "test_automation_engineer",
+        "ui_designer",
+        "usability_tester_accessibility",
+        "usability_tester_chaos_breaker",
+        "usability_tester_newcomer",
+        "ux_researcher",
+        "web_designer"
+      ],
+      "relative_path": "global:plugins/studio-global-toolkit"
+    }
+  ]
+}

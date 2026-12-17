@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://studio.local/schemas/tracking_plan.schema.json",
+  "title": "Product Analytics Tracking Plan",
+  "description": "Versioned contract for consent-gated, PII-free product analytics events shared by web and app clients.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "plan_version", "events"],
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "plan_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "events": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "description", "owner", "consent_tier", "platforms", "properties"],
+        "properties": {
+          "name": { "type": "string", "pattern": "^[a-z]+(_[a-z]+)*\\.[a-z]+(_[a-z]+)*$" },
+          "description": { "type": "string", "minLength": 1 },
+          "owner": { "type": "string", "minLength": 1 },
+          "consent_tier": { "type": "string", "enum": ["strictly_necessary", "analytics", "marketing"] },
+          "platforms": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "enum": ["web", "ios", "android", "desktop", "server"] }
+          },
+          "properties": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "required": ["type"],
+              "properties": {
+                "type": { "type": "string", "enum": ["string", "integer", "number", "boolean"] },
+                "enum": { "type": "array" },
+                "pii": { "const": false }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

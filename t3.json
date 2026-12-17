@@ -1,0 +1,12 @@
+{
+    "defaultThreadEnvMode":  "worktree",
+    "scripts":  [
+                    {
+                        "id":  "worktree-setup",
+                        "name":  "Worktree Setup",
+                        "command":  "for f in \"$T3CODE_PROJECT_ROOT\"/.env*; do [ -f \"$f\" ] || continue; base=$(basename \"$f\"); [ \"$base\" = \".env.example\" ] \u0026\u0026 continue; [ -e \"$base\" ] || cp \"$f\" \"$base\"; done",
+                        "icon":  "configure",
+                        "runOnWorktreeCreate":  true
+                    }
+                ]
+}

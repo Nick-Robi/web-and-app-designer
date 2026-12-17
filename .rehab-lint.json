@@ -1,0 +1,80 @@
+{
+  "engine": "auto",
+  "canonical_context_file": "GEMINI.md",
+  "max_agents_md_lines": 120,
+  "max_shim_lines": 10,
+  "max_file_lines": 400,
+  "duplicate_window_lines": 10,
+  "strict_zero_inline_comments": false,
+  "game_prod": false,
+  "allow_paid_scenario_api": false,
+  "layer_roots": [
+    "product/web/src",
+    "product/api/src",
+    "product/mobile/src",
+    "src",
+    "app",
+    "scripts"
+  ],
+  "layers": [
+    "types",
+    "data",
+    "systems",
+    "runtime",
+    "ui"
+  ],
+  "internal_prefixes": [
+    "scripts.",
+    "@/",
+    "~/"
+  ],
+  "shipping_dirs": [
+    "product"
+  ],
+  "forbidden_in_shipping": [
+    "tools/rehab",
+    "tools/web-ecosystem",
+    "blender_scripts",
+    "mcp_servers",
+    "authoring_tools"
+  ],
+  "protected_paths": [
+    "GEMINI.md",
+    "AGENTS.md",
+    "CLAUDE.md",
+    ".cursorrules",
+    "PRODUCTION.md",
+    "studio/ROSTER.md",
+    ".agents/rules/code-comments.md",
+    "scripts/test_comment_rules.mjs",
+    "scripts/test_check_repository.py",
+    "scripts/test_claude_adapter.py",
+    "scripts/test_grading_rubric.py",
+    "scripts/test_guard_protected_paths.py",
+    "scripts/test_studio_curator.py",
+    "scripts/test_studio_orchestrator.py",
+    "scripts/test_web_quality_pipeline.py",
+    "scripts/test_wiki_sync.py",
+    ".rehab-lint.json",
+    ".rehab-baseline.json",
+    ".claude/settings.json",
+    ".pre-commit-config.yaml",
+    "tools/rehab"
+  ],
+  "disabled_rules": [],
+  "warn_rules": [],
+  "exclude_paths": [
+    "tools/rehab/**",
+    "tools/web-ecosystem/**",
+    "product/web/**",
+    ".agents/skills/design-taste-frontend/**",
+    ".agents/skills/unslop-anything/**",
+    ".agents/skills/skill-creator/**",
+    ".agents/skills/webapp-testing/**",
+    ".agents/skills/mcp-builder/**",
+    ".agents/skills/web-quality-audit/scripts/**",
+    "**/*.generated.*",
+    "**/*.d.ts",
+    "**/*.min.*"
+  ]
+}

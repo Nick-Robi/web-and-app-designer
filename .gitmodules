@@ -1,0 +1,39 @@
+[submodule "tools/web-ecosystem/web-quality-skills"]
+	path = tools/web-ecosystem/web-quality-skills
+	url = https://github.com/addyosmani/web-quality-skills.git
+[submodule "tools/web-ecosystem/anthropics-skills"]
+	path = tools/web-ecosystem/anthropics-skills
+	url = https://github.com/anthropics/skills.git
+[submodule "tools/web-ecosystem/supabase-agent-skills"]
+	path = tools/web-ecosystem/supabase-agent-skills
+	url = https://github.com/supabase/agent-skills.git
+[submodule "tools/web-ecosystem/wshobson-agents"]
+	path = tools/web-ecosystem/wshobson-agents
+	url = https://github.com/wshobson/agents.git
+[submodule "tools/web-ecosystem/cloudflare-skills"]
+	path = tools/web-ecosystem/cloudflare-skills
+	url = https://github.com/cloudflare/skills.git
+[submodule "tools/web-ecosystem/playwright-mcp"]
+	path = tools/web-ecosystem/playwright-mcp
+	url = https://github.com/microsoft/playwright-mcp.git
+[submodule "tools/web-ecosystem/chrome-devtools-mcp"]
+	path = tools/web-ecosystem/chrome-devtools-mcp
+	url = https://github.com/ChromeDevTools/chrome-devtools-mcp.git
+[submodule "tools/web-ecosystem/mobile-mcp"]
+	path = tools/web-ecosystem/mobile-mcp
+	url = https://github.com/mobile-next/mobile-mcp.git
+[submodule "tools/web-ecosystem/lighthouse"]
+	path = tools/web-ecosystem/lighthouse
+	url = https://github.com/GoogleChrome/lighthouse.git
+[submodule "tools/web-ecosystem/axe-core"]
+	path = tools/web-ecosystem/axe-core
+	url = https://github.com/dequelabs/axe-core.git
+[submodule "tools/web-ecosystem/web-vitals"]
+	path = tools/web-ecosystem/web-vitals
+	url = https://github.com/GoogleChrome/web-vitals.git
+[submodule "tools/web-ecosystem/stripe-ai"]
+	path = tools/web-ecosystem/stripe-ai
+	url = https://github.com/stripe/ai.git
+[submodule "tools/web-ecosystem/monid"]
+	path = tools/web-ecosystem/monid
+	url = https://github.com/monid-ai/monid.git

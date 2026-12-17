@@ -1,0 +1,14 @@
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["tools/rehab", "tools/web-ecosystem", "product/web", ".agents/skills", ".archive", ".rehab-tmp"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = false
+warn_unused_ignores = true
+exclude = "(^tools/rehab/|^tools/web-ecosystem/|^product/web/|^\\.agents/skills/|^\\.archive/|^\\.rehab-tmp/)"

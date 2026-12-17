@@ -1,0 +1,19 @@
+name: Feature request
+description: Propose a new studio role, skill, web/app quality oracle, or governance check
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: Describe the requested capability and how it fits M0-M6 web/app production.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Target Surfaces & Boundary Notes
+      description: Specify affected surfaces (web, api, mobile, desktop) and confirm any authoring tools remain outside `product/`.
+    validations:
+      required: false

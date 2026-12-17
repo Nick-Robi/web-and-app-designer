@@ -1,0 +1,40 @@
+name: Bug report
+description: Report a defect in studio scripts, agent/skill parity, quality gates, or CI checks
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected Area
+      options:
+        - Orchestrator / Model Routing (`scripts/studio_orchestrator.py`, `scripts/model_efficiency.py`)
+        - Web / Accessibility / L10n Pipelines (`scripts/web_quality_pipeline.py`, `scripts/l10n_pipeline.py`)
+        - Repository Validation / Claude Adapter / Wiki Sync (`scripts/check_repository.py`, `scripts/claude_adapter.py`, `scripts/wiki_sync.py`)
+        - CI / Comment Rules / Rehab Linters (`scripts/comment_rules.ts`, `tools/rehab/`)
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the unexpected behavior and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Reproduction steps & command output
+      description: Include the exact command(s) run and raw stderr/stdout output.
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Python version (`python --version`), and Node version (`node --version`).
+      placeholder: Windows 11 / Ubuntu 24.04, Python 3.12, Node 24
+    validations:
+      required: true

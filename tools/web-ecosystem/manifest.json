@@ -1,0 +1,364 @@
+{
+  "schema_version": "1.0.0",
+  "boundary_policy": {
+    "scope": "pinned_web_and_app_ecosystem_skills_mcp_servers_and_quality_oracles",
+    "never_ship_in_product": true,
+    "rationale": "Submodules under tools/web-ecosystem/ live strictly outside product/. Runtime libraries reach product/ only through package managers with lockfiles and THIRD_PARTY_NOTICES.md updates; skills and MCP servers are authoring and internal-QA tooling."
+  },
+  "submodules_init_command": "git -c core.longpaths=true submodule update --init --depth 1",
+  "repositories": [
+    {
+      "id": "web-quality-skills",
+      "category": "agent_skills",
+      "upstream": "https://github.com/addyosmani/web-quality-skills",
+      "clone_mode": "git_submodule",
+      "local_path": "tools/web-ecosystem/web-quality-skills",
+      "spdx_license": "MIT",
+      "license_conditions": {
+        "commercial_use": "permitted",
+        "shipping_boundary": "authoring_and_agent_instructions_only",
+        "conditions": [
+          "Preserve MIT copyright and permission notice when vendoring files into .agents/skills/."
+        ]
+      },
+      "skills": [
+        "accessibility",
+        "core-web-vitals",
+        "seo",
+        "web-quality-audit"
+      ],
+      "agents": [
+        "frontend_engineer",
+        "ui_designer",
+        "growth_strategist",
+        "usability_tester_accessibility",
+        "qa_lead"
+      ],
+      "purpose": "Lighthouse-aligned web quality skills (performance, Core Web Vitals, accessibility, SEO, best practices); four are vendored into .agents/skills/ with NOTICE.md.",
+      "security_notes": "Pinned by full commit SHA; review with python scripts/skill_scout.py inspect before vendoring any file.",
+      "index": 0,
+      "commit": "afa8da942115f2961fdbfa80807ea0b232ff6c00"
+    },
+    {
+      "id": "anthropics-skills",
+      "category": "agent_skills",
+      "upstream": "https://github.com/anthropics/skills",
+      "clone_mode": "git_submodule",
+      "local_path": "tools/web-ecosystem/anthropics-skills",
+      "spdx_license": "Apache-2.0",
+      "license_conditions": {
+        "commercial_use": "permitted",
+        "shipping_boundary": "authoring_and_agent_instructions_only",
+        "conditions": [
+          "Preserve Apache-2.0 LICENSE and NOTICE attribution when vendoring or shipping."
+        ]
+      },
+      "skills": [
+        "mcp-builder",
+        "skill-creator",
+        "webapp-testing"
+      ],
+      "agents": [
+        "studio_curator",
+        "test_automation_engineer"
+      ],
+      "purpose": "Anthropic reference skills for MCP servers, skill authoring, and Playwright web app testing.",
+      "security_notes": "Pinned by full commit SHA; review with python scripts/skill_scout.py inspect before vendoring any file.",
+      "index": 1,
+      "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba"
+    },
+    {
+      "id": "supabase-agent-skills",
+      "category": "agent_skills",
+      "upstream": "https://github.com/supabase/agent-skills",
+      "clone_mode": "git_submodule",
+      "local_path": "tools/web-ecosystem/supabase-agent-skills",
+      "spdx_license": "MIT",
+      "license_conditions": {
+        "commercial_use": "permitted",
+        "shipping_boundary": "authoring_and_agent_instructions_only",
+        "conditions": [
+          "Preserve MIT copyright and permission notice when vendoring files into .agents/skills/."
+        ]
+      },
+      "skills": [
+        "supabase-postgres-best-practices"
+      ],
+      "agents": [
+        "backend_engineer",
+        "account_engineer",
+        "security_engineer"
+      ],
+      "purpose": "Postgres schema, RLS, indexing, and connection guidance.",
+      "security_notes": "Pinned by full commit SHA; review with python scripts/skill_scout.py inspect before vendoring any file.",
+      "index": 2,
+      "commit": "c9be0e931b7930f7d02126d04774d904c381e7d7"
+    },
+    {
+      "id": "wshobson-agents",
+      "category": "agent_skills",
+      "upstream": "https://github.com/wshobson/agents",
+      "clone_mode": "git_submodule",
+      "local_path": "tools/web-ecosystem/wshobson-agents",
+      "spdx_license": "MIT",
+      "license_conditions": {
+        "commercial_use": "permitted",
+        "shipping_boundary": "authoring_and_agent_instructions_only",
+        "conditions": [
+          "Preserve MIT copyright and permission notice when vendoring files into .agents/skills/."
+        ]
+      },
+      "skills": [
+        "mobile-ios-design",
+        "nodejs-backend-patterns",
+        "pci-compliance",
+        "react-native-architecture"
+      ],
+      "agents": [
+        "native_app_engineer",
+        "app_designer",
+        "backend_engineer",
+        "commerce_engineer"
+      ],
+      "purpose": "Large agent/skill catalog; mobile, Node.js backend, and PCI compliance skills are vendored.",
+      "security_notes": "Pinned by full commit SHA; review with python scripts/skill_scout.py inspect before vendoring any file.",
+      "index": 3,
+      "commit": "c96b5f6552dba32e4492307493ee613581430715"
+    },
+    {
+      "id": "cloudflare-skills",
+      "category": "agent_skills",
+      "upstream": "https://github.com/cloudflare/skills",
+      "clone_mode": "git_submodule",
+      "local_path": "tools/web-ecosystem/cloudflare-skills",
+      "spdx_license": "Apache-2.0",
+      "license_conditions": {
+        "commercial_use": "permitted",
+        "shipping_boundary": "authoring_and_agent_instructions_only",
+        "conditions": [
+          "Preserve Apache-2.0 LICENSE and NOTICE attribution when vendoring or shipping."
+        ]
+      },
+      "skills": [
+        "web-perf"
+      ],
+      "agents": [
+        "frontend_engineer",
+        "release_engineer"
+      ],
+      "purpose": "Cloudflare web performance and edge deployment skills.",
+      "security_notes": "Pinned by full commit SHA; review with python scripts/skill_scout.py inspect before vendoring any file.",
+      "index": 4,
+      "commit": "ff191de7d903788eceaf516a514ae7d3b56b924a"
+    },
+    {
+      "id": "stripe-ai",
+      "category": "agent_skills",
+      "upstream": "https://github.com/stripe/ai",
+      "clone_mode": "git_submodule",
+      "local_path": "tools/web-ecosystem/stripe-ai",
+      "spdx_license": "MIT",
+      "license_conditions": {
+        "commercial_use": "permitted",
+        "shipping_boundary": "authoring_and_agent_instructions_only",
+        "conditions": [
+          "Preserve MIT copyright and permission notice when vendoring files into .agents/skills/."
+        ]
+      },
+      "skills": [
+        "stripe-best-practices"
+      ],
+      "agents": [
+        "commerce_engineer"
+      ],
+      "purpose": "Stripe's official agent skills and MCP tooling; stripe-best-practices is vendored for payments, Connect, Billing, and Tax guidance.",
+      "security_notes": "Pinned by full commit SHA past the 7-day cooldown; only skills/stripe-best-practices is vendored after python scripts/skill_scout.py inspect returned PASS.",
+      "index": 5,
+      "commit": "cfaab55a397fab873b2899f5b430bcf3527909c7"
+    },
+    {
+      "id": "playwright-mcp",
+      "category": "mcp_server",
+      "upstream": "https://github.com/microsoft/playwright-mcp",
+      "clone_mode": "git_submodule",
+      "local_path": "tools/web-ecosystem/playwright-mcp",
+      "spdx_license": "Apache-2.0",
+      "license_conditions": {
+        "commercial_use": "permitted",
+        "shipping_boundary": "authoring_and_internal_qa_only",
+        "conditions": [
+          "Preserve Apache-2.0 LICENSE and NOTICE attribution when vendoring or shipping."
+        ]
+      },
+      "skills": [],
+      "agents": [
+        "test_automation_engineer",
+        "frontend_engineer",
+        "usability_tester_newcomer",
+        "usability_tester_chaos_breaker",
+        "usability_tester_accessibility",
+        "web_designer"
+      ],
+      "purpose": "Playwright MCP bridge for browser automation, accessibility snapshots, and usability sessions.",
+      "security_notes": "Pinned by full commit SHA; review with python scripts/skill_scout.py inspect before vendoring any file.",
+      "index": 6,
+      "commit": "5acc195d2e4ebb9283d3465e765082bbb7a6544c"
+    },
+    {
+      "id": "chrome-devtools-mcp",
+      "category": "mcp_server",
+      "upstream": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "clone_mode": "git_submodule",
+      "local_path": "tools/web-ecosystem/chrome-devtools-mcp",
+      "spdx_license": "Apache-2.0",
+      "license_conditions": {
+        "commercial_use": "permitted",
+        "shipping_boundary": "authoring_and_internal_qa_only",
+        "conditions": [
+          "Preserve Apache-2.0 LICENSE and NOTICE attribution when vendoring or shipping."
+        ]
+      },
+      "skills": [],
+      "agents": [
+        "frontend_engineer",
+        "web_designer"
+      ],
+      "purpose": "Chrome DevTools MCP for performance traces, network inspection, and console capture.",
+      "security_notes": "Pinned by full commit SHA; review with python scripts/skill_scout.py inspect before vendoring any file.",
+      "index": 7,
+      "commit": "8760ae04211ee3128506dde3dc5b27fc8f97d21b"
+    },
+    {
+      "id": "mobile-mcp",
+      "category": "mcp_server",
+      "upstream": "https://github.com/mobile-next/mobile-mcp",
+      "clone_mode": "git_submodule",
+      "local_path": "tools/web-ecosystem/mobile-mcp",
+      "spdx_license": "Apache-2.0",
+      "license_conditions": {
+        "commercial_use": "permitted",
+        "shipping_boundary": "authoring_and_internal_qa_only",
+        "conditions": [
+          "Preserve Apache-2.0 LICENSE and NOTICE attribution when vendoring or shipping."
+        ]
+      },
+      "skills": [],
+      "agents": [
+        "native_app_engineer",
+        "app_designer",
+        "test_automation_engineer",
+        "usability_tester_chaos_breaker",
+        "usability_tester_accessibility"
+      ],
+      "purpose": "Mobile MCP for driving iOS simulators and Android emulators/devices.",
+      "security_notes": "Pinned by full commit SHA; review with python scripts/skill_scout.py inspect before vendoring any file.",
+      "index": 8,
+      "commit": "d1e946953e533dfa047932b2b1b998fe944323e7"
+    },
+    {
+      "id": "lighthouse",
+      "category": "quality_oracle",
+      "upstream": "https://github.com/GoogleChrome/lighthouse",
+      "clone_mode": "git_submodule",
+      "local_path": "tools/web-ecosystem/lighthouse",
+      "spdx_license": "Apache-2.0",
+      "license_conditions": {
+        "commercial_use": "permitted",
+        "shipping_boundary": "dev_dependency_via_package_manager",
+        "conditions": [
+          "Preserve Apache-2.0 LICENSE and NOTICE attribution when vendoring or shipping."
+        ]
+      },
+      "skills": [],
+      "agents": [
+        "frontend_engineer",
+        "growth_strategist",
+        "qa_lead",
+        "ci_expert"
+      ],
+      "purpose": "Lighthouse performance, accessibility, SEO, and best-practice audits (lab oracle).",
+      "security_notes": "Pinned by full commit SHA; review with python scripts/skill_scout.py inspect before vendoring any file.",
+      "index": 9,
+      "commit": "ed5eb559f5bb2422df28ec5f80766909acc3a460"
+    },
+    {
+      "id": "axe-core",
+      "category": "quality_oracle",
+      "upstream": "https://github.com/dequelabs/axe-core",
+      "clone_mode": "git_submodule",
+      "local_path": "tools/web-ecosystem/axe-core",
+      "spdx_license": "MPL-2.0",
+      "license_conditions": {
+        "commercial_use": "permitted",
+        "shipping_boundary": "dev_dependency_via_package_manager",
+        "conditions": [
+          "Ship only unmodified package-manager builds; modified MPL-2.0 files must be published under MPL-2.0."
+        ]
+      },
+      "skills": [],
+      "agents": [
+        "test_automation_engineer",
+        "usability_tester_accessibility",
+        "ui_designer"
+      ],
+      "purpose": "axe-core WCAG 2.2 accessibility rules engine used via @axe-core/playwright.",
+      "security_notes": "Pinned by full commit SHA; review with python scripts/skill_scout.py inspect before vendoring any file.",
+      "index": 10,
+      "commit": "32d9bd503128d4b52d818ca89140c1debe5d70d5"
+    },
+    {
+      "id": "web-vitals",
+      "category": "runtime_library",
+      "upstream": "https://github.com/GoogleChrome/web-vitals",
+      "clone_mode": "git_submodule",
+      "local_path": "tools/web-ecosystem/web-vitals",
+      "spdx_license": "Apache-2.0",
+      "license_conditions": {
+        "commercial_use": "permitted",
+        "shipping_boundary": "runtime_via_package_manager_with_notice",
+        "conditions": [
+          "Preserve Apache-2.0 LICENSE and NOTICE attribution when vendoring or shipping."
+        ]
+      },
+      "skills": [],
+      "agents": [
+        "frontend_engineer",
+        "product_analyst"
+      ],
+      "purpose": "web-vitals RUM library for LCP, INP, and CLS field collection.",
+      "security_notes": "Pinned by full commit SHA; review with python scripts/skill_scout.py inspect before vendoring any file.",
+      "index": 11,
+      "commit": "94b3b4bced9d63b4ff6bfb8290bf1f505daa00bb"
+    },
+    {
+      "id": "monid",
+      "category": "agent_tools",
+      "upstream": "https://github.com/monid-ai/monid",
+      "clone_mode": "git_submodule",
+      "local_path": "tools/web-ecosystem/monid",
+      "spdx_license": "MIT",
+      "license_conditions": {
+        "commercial_use": "permitted",
+        "shipping_boundary": "authoring_and_agent_tooling_only",
+        "conditions": [
+          "Preserve MIT copyright and permission notice when vendoring files into .agents/skills/ or referencing connector definitions.",
+          "Never ship tools/web-ecosystem/monid inside product/; live paid Monid API/MCP runs and vendor keys require explicit owner budget approval."
+        ]
+      },
+      "skills": [
+        "monid"
+      ],
+      "agents": [
+        "backend_engineer",
+        "growth_strategist",
+        "product_analyst",
+        "studio_curator",
+        "ux_researcher"
+      ],
+      "purpose": "Monid open connector layer, compiler, and sealed-unit execution engine (38+ provider connectors for search, scraping, enrichment, SEO, reviews, and media); hardened monid skill is vendored into .agents/skills/monid/.",
+      "security_notes": "Pinned by full commit SHA; never copy into product/. Offline connector inspection and fixture replay tests require zero keys; live vendor keys, @monid-ai/cli, and remote MCP (https://mcp.monid.ai/v1) are opt-in and owner-budget gated.",
+      "index": 12,
+      "commit": "210ad135e6cad93174aa8c0f1a0ba847f72a3dbc"
+    }
+  ]
+}

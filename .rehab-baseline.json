@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "fingerprints": [
+    "SLOP-002|scripts/check_repository.py|max_file_lines",
+    "SLOP-002|scripts/comment_rules.ts|max_file_lines",
+    "SLOP-002|scripts/grading_rubric.py|max_file_lines",
+    "SLOP-002|scripts/l10n_pipeline.py|max_file_lines",
+    "SLOP-002|scripts/model_efficiency.py|max_file_lines",
+    "SLOP-002|scripts/skill_scout.py|max_file_lines",
+    "SLOP-002|scripts/studio_curator.py|max_file_lines",
+    "SLOP-002|scripts/studio_orchestrator.py|max_file_lines",
+    "SLOP-002|scripts/test_check_repository.py|max_file_lines",
+    "SLOP-002|scripts/test_comment_rules.mjs|max_file_lines",
+    "SLOP-002|scripts/test_grading_rubric.py|max_file_lines",
+    "SLOP-002|scripts/test_model_efficiency.py|max_file_lines",
+    "SLOP-002|scripts/test_studio_curator.py|max_file_lines",
+    "SLOP-002|scripts/test_studio_orchestrator.py|max_file_lines",
+    "SLOP-002|scripts/web_quality_pipeline.py|max_file_lines",
+    "SLOP-002|scripts/wiki_sync.py|max_file_lines"
+  ],
+  "line_caps": {
+    "scripts/check_repository.py": 1757,
+    "scripts/comment_rules.ts": 1919,
+    "scripts/grading_rubric.py": 1528,
+    "scripts/l10n_pipeline.py": 663,
+    "scripts/model_efficiency.py": 1300,
+    "scripts/skill_scout.py": 814,
+    "scripts/studio_curator.py": 3485,
+    "scripts/studio_orchestrator.py": 2935,
+    "scripts/test_check_repository.py": 1044,
+    "scripts/test_comment_rules.mjs": 520,
+    "scripts/test_grading_rubric.py": 986,
+    "scripts/test_model_efficiency.py": 482,
+    "scripts/test_studio_curator.py": 1557,
+    "scripts/test_studio_orchestrator.py": 645,
+    "scripts/web_quality_pipeline.py": 750,
+    "scripts/wiki_sync.py": 586
+  }
+}
