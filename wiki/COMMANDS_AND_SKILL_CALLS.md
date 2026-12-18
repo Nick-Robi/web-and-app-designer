@@ -3,7 +3,7 @@
 One-page lookup for **every way to invoke the studio**: Gemini CLI slash commands, `@agent` calls, skill loads, deterministic `scripts/` CLI subcommands, Node tooling, and CI entry points, each with its intended purpose.
 
 <!-- BEGIN GENERATED:counts -->
-**3** slash commands · **27** agent calls · **45** CLI commands · **55** skills
+**3** slash commands · **27** agent calls · **46** CLI commands · **55** skills
 <!-- END GENERATED:counts -->
 
 > **Keep it current:** the tables marked *generated* are rebuilt from `.gemini/commands/*.toml`, `.gemini/agents/*.md` frontmatter, `.agents/skills/*/SKILL.md` frontmatter, every script's argparse `help=` text, and the CI files by `python scripts/wiki_sync.py index`. CI fails on drift (`python scripts/wiki_sync.py index --check`), so edit the sources, not the generated rows. The hand-written sections (*Quick Intent Lookup*, *How Calls Work*, *Node Tooling*) are edited here directly.
@@ -184,6 +184,7 @@ Flags for each subcommand are listed in [Scripts & Functions](SCRIPTS_AND_FUNCTI
 | Command | Purpose |
 |---|---|
 | `python scripts/check_repository.py` | Validate repository structure, agent/skill/roster parity, wiki indexes, CLI references, and studio governance invariants. |
+| `python scripts/ci_local.py` |  |
 | `python scripts/claude_adapter.py sync` | Write .claude/agents, .claude/commands, and .mcp.json from .gemini sources. |
 | `python scripts/claude_adapter.py check` | Exit 1 when the generated Claude Code adapter is out of date. |
 | `python scripts/grading_rubric.py evaluate` | Evaluate and clamp a JSON grading report. |
