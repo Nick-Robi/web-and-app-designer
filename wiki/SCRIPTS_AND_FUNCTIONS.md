@@ -6,6 +6,12 @@ Zero-dependency Python 3.12+ CLIs and Node 24 tooling under [`scripts/`](../scri
 
 Public API: `strip_fenced_code`, `has_unrendered_template`, `parse_markdown_sections_detailed`, `parse_markdown_sections`, `parse_frontmatter`, `roster_entries`, `validate_versions`, `validate_web_ecosystem_manifest`, `validate_settings_json`, `validate_model_catalog`, `validate_wiki_docs`, `validate_commands_toml`, `validate`
 
+## `scripts/ci_local.py`
+
+Runs the pull-request CI jobs from `.github/workflows` on the local machine by reading the workflow files directly, so local runs match GitHub. GitHub skips these jobs for the repository owner, who runs them here instead (Linux jobs from Linux/WSL/macOS, Windows jobs from PowerShell). Usage: `python scripts/ci_local.py [--list] [--job ID] [--base BRANCH] [--keep-going]`.
+
+Public API: `parse_jobs`, `gating_workflows`, `expand`, `main`
+
 ## `scripts/claude_adapter.py`
 
 Generates the Claude Code adapter from the read-only Gemini sources: one subagent per `.gemini/agents/*.md` role in `.claude/agents/`, one slash command per `.gemini/commands/*.toml` in `.claude/commands/`, and `.mcp.json` from `.gemini/settings.json`. Generated files carry an `@generated` banner and point back to their Gemini source; never edit them by hand.
