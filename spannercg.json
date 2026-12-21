@@ -1,0 +1,8 @@
+{
+  "exclude": [
+    ".agents/skills/**",
+    ".archive/**",
+    "tools/rehab/**",
+    "wiki/**"
+  ]
+}

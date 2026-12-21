@@ -57,3 +57,5 @@ GoogleService-Info.plist
 .gemini/available_models.json
 
 /product/web/
+.spannercg/
+.spannercg-*/
