@@ -2,7 +2,10 @@
   "exclude": [
     ".agents/skills/**",
     ".archive/**",
+    "tools/3d-pipeline/**",
+    "tools/gamedev-ecosystem/**",
     "tools/rehab/**",
+    "tools/web-ecosystem/**",
     "wiki/**"
   ]
 }
