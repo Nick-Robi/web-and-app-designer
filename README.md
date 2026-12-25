@@ -74,7 +74,7 @@ python scripts/studio_curator.py briefing --online
 python scripts/skill_scout.py discover "react native offline sync"
 ```
 
-`skill-scout` checks local coverage first, then searches the skills.sh registry. It quarantine-inspects candidates (license, static safety, registry audits, 7-day cooldown) and vendors them only with owner approval.
+`skill-scout` checks local coverage and linked ecosystem repositories (`skills.sh` and `surge.sh` are permanently disabled and blocked). It quarantine-inspects direct GitHub `owner/repo/skill` candidates (license, static safety, IOC checks, 7-day cooldown) and vendors them only with owner approval.
 
 ## Wiki & Documentation
 

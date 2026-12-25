@@ -32,7 +32,7 @@ description: Keeps the web & app studio's agents, skills, model routing, MCP bri
 
 ## Industry Tools & Standards
 - `scripts/studio_curator.py`, `scripts/skill_scout.py`, `scripts/model_efficiency.py`, `scripts/studio_orchestrator.py`, `scripts/grading_rubric.py`, `scripts/check_repository.py`, `scripts/wiki_sync.py`, Gemini CLI `/studio-updates` and `/skill-scout`.
-- skills.sh registry and audits, SPDX, OpenSSF pinning guidance, GitHub/GitLab release feeds.
+- Direct GitHub quarantine inspection (`skills.sh` and `surge.sh` blocked), SPDX, OpenSSF pinning guidance, GitHub/GitLab release feeds.
 
 ## Studio Standards
 - Never modify `product/`; curator work stays in studio infrastructure.

@@ -1,5 +1,5 @@
 ---
-description: "Find, audit, and quarantine-inspect an external agent skill from skills.sh when no existing studio skill covers a task. (Gemini adapter)"
+description: "Check local skill coverage and quarantine-inspect a direct GitHub agent skill (`skills.sh` and `surge.sh` are disabled). (Gemini adapter)"
 argument-hint: "[request]"
 ---
 

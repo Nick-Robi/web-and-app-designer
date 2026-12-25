@@ -501,7 +501,7 @@
     {
       "id": "skill-scout",
       "category": "core",
-      "description": "Capability-gap workflow for when a task is not covered by any existing studio skill. Checks local `.agents/skills/` coverage first, then searches the skills.sh open Agent Skills directory, pulls registry security audits, quarantine-inspects the best candidate (license, static safety, maturity cooldown), and either reads it as one-off untrusted reference or hands it to `studio_curator` for gated vendoring. Use when no local skill fits a request, when asked to \"find a skill for X\", browse skills.sh, or import an external skill. Not for refreshing already-vendored skills (`studio-curator`) or authoring a skill from scratch (`skill-creator`).",
+      "description": "Capability-gap workflow for when a task is not covered by any existing studio skill. Checks local `.agents/skills/` coverage and linked ecosystem repositories first, quarantine-inspects a direct GitHub `owner/repo/skill` candidate (license, static safety, compromised-host/IOC checks, maturity cooldown), and either reads it as one-off untrusted reference or hands it to `studio_curator` for gated vendoring. `skills.sh` and `surge.sh` are permanently disabled and blocked. Not for refreshing already-vendored skills (`studio-curator`) or authoring a skill from scratch (`skill-creator`).",
       "when_to_use": "When no local workspace skill covers a task and you need to discover, audit, and quarantine-inspect external skills before referencing or vendoring them.",
       "why_useful": "Prevents ad-hoc improvisation and supply-chain risks by gating external skill adoption on license and safety checks.",
       "roles": [

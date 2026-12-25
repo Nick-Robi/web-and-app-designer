@@ -3,7 +3,7 @@
 One-page lookup for **every way to invoke the studio**: Gemini CLI slash commands, `@agent` calls, skill loads, deterministic `scripts/` CLI subcommands, Node tooling, and CI entry points, each with its intended purpose.
 
 <!-- BEGIN GENERATED:counts -->
-**3** slash commands · **27** agent calls · **46** CLI commands · **55** skills
+**3** slash commands · **27** agent calls · **45** CLI commands · **55** skills
 <!-- END GENERATED:counts -->
 
 > **Keep it current:** the tables marked *generated* are rebuilt from `.gemini/commands/*.toml`, `.gemini/agents/*.md` frontmatter, `.agents/skills/*/SKILL.md` frontmatter, every script's argparse `help=` text, and the CI files by `python scripts/wiki_sync.py index`. CI fails on drift (`python scripts/wiki_sync.py index --check`), so edit the sources, not the generated rows. The hand-written sections (*Quick Intent Lookup*, *How Calls Work*, *Node Tooling*) are edited here directly.
@@ -26,8 +26,8 @@ One-page lookup for **every way to invoke the studio**: Gemini CLI slash command
 | Run the usability panel | Ask for a "full usability panel" · `@usability_tester_newcomer`, `@usability_tester_chaos_breaker`, `@usability_tester_accessibility` | Read-only personas; validate reports with `python scripts/web_quality_pipeline.py audit-usability <report.json>`. |
 | Pass or fail a milestone | `python scripts/web_quality_pipeline.py audit-gate <gate.json>` | Default-FAIL gate JSON. |
 | Check translations and pseudo-localize | `python scripts/l10n_pipeline.py audit-l10n <base.json> <locales...>` · `pseudo-l10n` | ICU/MF2 parity, CLDR plurals, BiDi isolation. |
-| Do something no existing skill covers | `/skill-scout` · `python scripts/skill_scout.py discover "<keywords>"` | Checks local coverage first, then searches skills.sh with registry audits. |
-| Vet an external skill before reading or importing it | `python scripts/skill_scout.py inspect <owner/repo/skill>` | Quarantined fetch with license, static-safety, audit, and cooldown gates. |
+| Do something no existing skill covers | `/skill-scout` · `python scripts/skill_scout.py discover "<keywords>"` | Checks local coverage and linked ecosystem repos (`skills.sh` and `surge.sh` disabled). |
+| Vet an external skill before reading or importing it | `python scripts/skill_scout.py inspect <owner/repo/skill>` | Quarantined GitHub fetch with license, static-safety, IOC, and cooldown gates. |
 | Import a vetted external skill permanently | `python scripts/skill_scout.py vendor <owner/repo/skill> --commit <sha>` then `--apply` | Pinned copy with `NOTICE.md`; dry run by default; owner approval required. |
 | Check agents, skills, models, MCPs, CI pins, and submodules for updates | `/studio-updates` · `python scripts/studio_curator.py check --online --format markdown` | Read-first freshness audit with P0–P3 triage. |
 | Run several agents in parallel without write collisions | `python scripts/studio_orchestrator.py check-wave --roles <r1,r2,...>` | Detects overlapping `write_globs` and computes conflict-free waves. |
@@ -62,7 +62,7 @@ One-page lookup for **every way to invoke the studio**: Gemini CLI slash command
 | Command | Acts as | Loads | Purpose |
 |---|---|---|---|
 | [`/orchestrate`](../.gemini/commands/orchestrate.toml) | `@production_orchestrator` | `deep-research`, `production-orchestrator` | Invoke production_orchestrator as the first-call studio orchestrator to triage a prompt, route tasks across all studio agents, check write-glob locks, calibrate delegation prompts via deep-research, and manage independent review. |
-| [`/skill-scout`](../.gemini/commands/skill-scout.toml) | `@studio_curator` | `skill-scout` | Find, audit, and quarantine-inspect an external agent skill from skills.sh when no existing studio skill covers a task. |
+| [`/skill-scout`](../.gemini/commands/skill-scout.toml) | `@studio_curator` | `skill-scout` | Check local skill coverage and quarantine-inspect a direct GitHub agent skill (`skills.sh` and `surge.sh` are disabled). |
 | [`/studio-updates`](../.gemini/commands/studio-updates.toml) | `@studio_curator` | `studio-curator` | Invoke studio_curator to check all studio agents, skills, model catalogs, MCP bridges, CI pins, and linked repositories for updates. |
 <!-- END GENERATED:slash-commands -->
 
@@ -200,9 +200,8 @@ Flags for each subcommand are listed in [Scripts & Functions](SCRIPTS_AND_FUNCTI
 | `python scripts/model_efficiency.py sync-gemini` | Check live Google/Gemini API model availability against the advisory catalog |
 | `python scripts/model_efficiency.py sync-agents` | Check or apply adaptive capability-tier routing (or --pin-models) onto .gemini/agents profiles |
 | `python scripts/model_efficiency.py token-report` | Report estimated token budgets for GEMINI.md, agent profiles, skills, and wiki |
-| `python scripts/skill_scout.py discover` | Check local skill coverage for a task, then search skills.sh for candidates |
-| `python scripts/skill_scout.py audit` | Fetch skills.sh security audits (Gen, Socket, Snyk, Runlayer, ZeroLeaks) for one skill |
-| `python scripts/skill_scout.py inspect` | Shallow-fetch a skill into an out-of-repo quarantine and run license, static-safety, audit, and cooldown gates |
+| `python scripts/skill_scout.py discover` | Check local skill coverage and linked ecosystem repositories (registry search disabled) |
+| `python scripts/skill_scout.py inspect` | Shallow-fetch a GitHub skill into an out-of-repo quarantine and run license, static-safety, and cooldown gates |
 | `python scripts/skill_scout.py vendor` | Re-inspect a pinned commit and copy a passing skill into .agents/skills/ with NOTICE.md (dry run unless --apply) |
 | `python scripts/studio_curator.py check` | Run full or scoped update & freshness audit across studio ecosystem |
 | `python scripts/studio_curator.py check-agents` | Audit agent profiles, ROSTER.md, model_catalog.json, token budgets, and live Gemini models |
