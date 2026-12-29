@@ -4,7 +4,6 @@ from __future__ import annotations
 import argparse
 import gzip
 import json
-import math
 import re
 import sys
 from dataclasses import dataclass, field
@@ -16,6 +15,13 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
+from scripts.pipeline_css_colors import (
+    NAMED_COLORS,
+    _parse_hex,
+    _linear_to_srgb,
+    _oklch_to_srgb,
+    parse_color,
+)
 from scripts import grading_rubric as gr
 
 SCHEMA_VERSION = "1.0.0"
@@ -31,7 +37,6 @@ SEVERITIES = ("blocker", "critical", "major", "minor", "cosmetic")
 EVIDENCE_TYPES = ("screenshot", "trace", "video", "console_log", "har", "axe_report", "repro_steps", "metric")
 FINDING_STATUSES = ("open", "fixed", "wont_fix", "needs_human")
 CONTRAST_MINIMUMS = {"text": 4.5, "large-text": 3.0, "ui": 3.0, "aaa-text": 7.0}
-NAMED_COLORS = {"black": "#000000", "white": "#ffffff", "transparent": "#00000000"}
 REQUIRED_MANIFEST_KEYS = ("name", "short_name", "start_url", "display", "icons")
 VALID_DISPLAY_MODES = ("fullscreen", "standalone", "minimal-ui", "browser")
 VOID_TAGS = frozenset({"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"})
@@ -61,6 +66,7 @@ class _DocumentScanner(HTMLParser):
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
         self.elements: list[_Element] = []
+        self.by_id: dict[str, _Element] = {}
         self.stack: list[_Element] = []
         self.title_text: list[str] = []
         self._in_title = False
@@ -78,6 +84,8 @@ class _DocumentScanner(HTMLParser):
     def _open(self, tag: str, attrs: list[tuple[str, str | None]]) -> _Element:
         element = _Element(tag=tag.lower(), attrs={k.lower(): (v or "") for k, v in attrs}, line=self.getpos()[0])
         self.elements.append(element)
+        if element.attrs.get("id"):
+            self.by_id.setdefault(element.attrs["id"], element)
         if self.stack:
             self.stack[-1].children.append(element)
         return element
@@ -98,12 +106,23 @@ class _DocumentScanner(HTMLParser):
             element.text.append(data)
 
 
+def _referenced_text(element: _Element, scanner: _DocumentScanner) -> str:
+    names = []
+    for ref in element.attrs.get("aria-labelledby", "").split():
+        target = scanner.by_id.get(ref)
+        if target and target is not element:
+            names.append(_accessible_text(target) or target.attrs.get("alt", "").strip())
+    return " ".join(names).strip()
+
+
 def _accessible_text(element: _Element, scanner: _DocumentScanner | None = None) -> str:
     for attr in ("aria-label", "title"):
         if element.attrs.get(attr, "").strip():
             return element.attrs[attr].strip()
-    if element.attrs.get("aria-labelledby", "").strip():
-        return element.attrs["aria-labelledby"].strip()
+    if scanner:
+        referenced = _referenced_text(element, scanner)
+        if referenced:
+            return referenced
     text = " ".join("".join(element.text).split())
     if text:
         return text
@@ -180,6 +199,7 @@ def audit_html_text(text: str, source: str = "<memory>", *, require_seo: bool = 
         add("landmark-main", "warning", "Page has no <main> landmark (WCAG 1.3.1)")
 
     seen_ids: dict[str, _Element] = {}
+    nested = set()
     for element in scanner.elements:
         element_id = element.attrs.get("id", "").strip()
         if element_id:
@@ -200,7 +220,20 @@ def audit_html_text(text: str, source: str = "<memory>", *, require_seo: bool = 
         if element.tag == "a" and element.attrs.get("target") == "_blank" and "noopener" not in element.attrs.get("rel", ""):
             add("target-blank", "warning", "target=_blank link should set rel=\"noopener\"", element)
 
-    labelled_ids = {e.attrs.get("for", "").strip() for e in scanner.elements if e.tag == "label"}
+    labelled_ids = set()
+    for label in scanner.elements:
+        if label.tag != "label" or not _accessible_text(label, scanner):
+            continue
+        if "for" in label.attrs:
+            if label.attrs["for"].strip():
+                labelled_ids.add(label.attrs["for"].strip())
+            continue
+        for child in _descendants(label):
+            if child.tag in ("input", "select", "textarea", "button", "meter", "output", "progress"):
+                if child.tag == "input" and child.attrs.get("type", "").lower() == "hidden":
+                    continue
+                nested.add(id(child))
+                break
     for element in scanner.elements:
         if element.tag in ("input", "select", "textarea"):
             input_type = element.attrs.get("type", "text").lower()
@@ -208,8 +241,9 @@ def audit_html_text(text: str, source: str = "<memory>", *, require_seo: bool = 
                 continue
             has_label = (
                 element.attrs.get("id", "") in labelled_ids
+                or id(element) in nested
                 or element.attrs.get("aria-label", "").strip()
-                or element.attrs.get("aria-labelledby", "").strip()
+                or _referenced_text(element, scanner)
                 or element.attrs.get("title", "").strip()
             )
             if not has_label:
@@ -217,60 +251,6 @@ def audit_html_text(text: str, source: str = "<memory>", *, require_seo: bool = 
             if input_type in ("email", "tel", "password") and not element.attrs.get("autocomplete"):
                 add("autocomplete", "warning", f"{input_type} input should declare autocomplete (WCAG 1.3.5)", element)
     return findings
-
-
-def _parse_hex(value: str) -> tuple[float, float, float, float]:
-    raw = value.lstrip("#")
-    if len(raw) in (3, 4):
-        raw = "".join(ch * 2 for ch in raw)
-    if len(raw) not in (6, 8) or not re.fullmatch(r"[0-9a-fA-F]+", raw):
-        raise ValueError(f"invalid hex color {value!r}")
-    r, g, b = (int(raw[i : i + 2], 16) / 255 for i in (0, 2, 4))
-    a = int(raw[6:8], 16) / 255 if len(raw) == 8 else 1.0
-    return r, g, b, a
-
-
-def _linear_to_srgb(channel: float) -> float:
-    channel = min(max(channel, 0.0), 1.0)
-    if channel <= 0.0031308:
-        return 12.92 * channel
-    return 1.055 * channel ** (1 / 2.4) - 0.055
-
-
-def _oklch_to_srgb(lightness: float, chroma: float, hue_deg: float) -> tuple[float, float, float]:
-    hue = math.radians(hue_deg)
-    a = chroma * math.cos(hue)
-    b = chroma * math.sin(hue)
-    l_ = lightness + 0.3963377774 * a + 0.2158037573 * b
-    m_ = lightness - 0.1055613458 * a - 0.0638541728 * b
-    s_ = lightness - 0.0894841775 * a - 1.2914855480 * b
-    l3, m3, s3 = l_ ** 3, m_ ** 3, s_ ** 3
-    r = 4.0767416621 * l3 - 3.3077115913 * m3 + 0.2309699292 * s3
-    g = -1.2684380046 * l3 + 2.6097574011 * m3 - 0.3413193965 * s3
-    bl = -0.0041960863 * l3 - 0.7034186147 * m3 + 1.7076147010 * s3
-    return _linear_to_srgb(r), _linear_to_srgb(g), _linear_to_srgb(bl)
-
-
-def parse_color(value: str) -> tuple[float, float, float, float]:
-    text = value.strip().lower()
-    text = NAMED_COLORS.get(text, text)
-    if text.startswith("#"):
-        return _parse_hex(text)
-    match = re.fullmatch(r"rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)(?:\s*[,/]\s*([\d.]+%?))?\s*\)", text)
-    if match:
-        r, g, b = (float(match.group(i)) / 255 for i in (1, 2, 3))
-        alpha = match.group(4)
-        a = 1.0 if alpha is None else (float(alpha[:-1]) / 100 if alpha.endswith("%") else float(alpha))
-        return r, g, b, a
-    match = re.fullmatch(r"oklch\(\s*([\d.]+%?)\s+([\d.]+)\s+([\d.]+)(?:deg)?(?:\s*/\s*([\d.]+%?))?\s*\)", text)
-    if match:
-        raw_l = match.group(1)
-        lightness = float(raw_l[:-1]) / 100 if raw_l.endswith("%") else float(raw_l)
-        r, g, b = _oklch_to_srgb(lightness, float(match.group(2)), float(match.group(3)))
-        alpha = match.group(4)
-        a = 1.0 if alpha is None else (float(alpha[:-1]) / 100 if alpha.endswith("%") else float(alpha))
-        return r, g, b, a
-    raise ValueError(f"unsupported color {value!r}")
 
 
 def _relative_luminance(rgb: tuple[float, float, float]) -> float:
@@ -282,6 +262,10 @@ def _relative_luminance(rgb: tuple[float, float, float]) -> float:
 
 
 def contrast_ratio(foreground: str, background: str) -> float:
+    return round(_raw_contrast_ratio(foreground, background), 2)
+
+
+def _raw_contrast_ratio(foreground: str, background: str) -> float:
     fr, fg, fb, fa = parse_color(foreground)
     br, bg, bb, ba = parse_color(background)
     if ba < 1:
@@ -290,7 +274,7 @@ def contrast_ratio(foreground: str, background: str) -> float:
     lum_fg = _relative_luminance(blended)
     lum_bg = _relative_luminance((br, bg, bb))
     lighter, darker = max(lum_fg, lum_bg), min(lum_fg, lum_bg)
-    return round((lighter + 0.05) / (darker + 0.05), 2)
+    return (lighter + 0.05) / (darker + 0.05)
 
 
 def audit_contrast_pairs(pairs: list[dict[str, Any]]) -> dict[str, Any]:
@@ -305,14 +289,14 @@ def audit_contrast_pairs(pairs: list[dict[str, Any]]) -> dict[str, Any]:
             failures += 1
             continue
         try:
-            ratio = contrast_ratio(str(pair["fg"]), str(pair["bg"]))
+            ratio = _raw_contrast_ratio(str(pair["fg"]), str(pair["bg"]))
         except (KeyError, ValueError) as exc:
             results.append({"name": name, "status": "error", "message": str(exc)})
             failures += 1
             continue
         ok = ratio >= minimum
         failures += 0 if ok else 1
-        results.append({"name": name, "fg": pair["fg"], "bg": pair["bg"], "usage": usage, "ratio": ratio, "minimum": minimum, "status": "pass" if ok else "fail"})
+        results.append({"name": name, "fg": pair["fg"], "bg": pair["bg"], "usage": usage, "ratio": round(ratio, 2), "minimum": minimum, "status": "pass" if ok else "fail"})
     return {"schema_version": SCHEMA_VERSION, "pairs": results, "failures": failures, "verdict": "PASS" if failures == 0 else "FAIL"}
 
 
@@ -370,7 +354,7 @@ def audit_web_manifest(doc: Any) -> list[str]:
         for required in ("192x192", "512x512"):
             if required not in sizes:
                 errors.append(f"icons must include {required}")
-        if not any(isinstance(icon, dict) and "maskable" in str(icon.get("purpose", "")) for icon in icons):
+        if not any(isinstance(icon, dict) and "maskable" in str(icon.get("purpose", "")).split() for icon in icons):
             errors.append("icons should include a maskable purpose icon")
     elif "icons" in doc:
         errors.append("icons must be a list")
@@ -490,7 +474,10 @@ def validate_usability_report(
         has_panel_grading = "sessions" in doc and "grading_report" in doc and doc["grading_report"] is not None
         if "grading_report" in session and session["grading_report"] is not None:
             build_ref = session.get("build_ref")
-            sha = build_ref if isinstance(build_ref, str) and GIT_SHA_RE.match(build_ref) else None
+            sha = session.get("commit_sha") if isinstance(session.get("commit_sha"), str) else None
+            if isinstance(build_ref, str) and GIT_SHA_RE.match(build_ref):
+                for err in gr.validate_grading_binding(session["grading_report"], expected_commit_sha=build_ref):
+                    errors.append(f"{prefix}.grading_report binding: {err}")
             _validate_attached_grading_report(
                 session["grading_report"], errors,
                 error_prefix=f"{prefix}.grading_report", verdict_pass=verdict == "PASS",
@@ -502,13 +489,18 @@ def validate_usability_report(
             errors.append(f"{prefix}: --require-grading failed: verdict PASS requires grading_report with cross-family verification")
     if "sessions" in doc and "grading_report" in doc and doc["grading_report"] is not None:
         panel_pass = all(isinstance(s, dict) and s.get("verdict") == "PASS" for s in sessions)
-        _validate_attached_grading_report(
-            doc["grading_report"], errors,
-            error_prefix="grading_report", verdict_pass=panel_pass,
-            reject_label="panel verdict PASS", pass_threshold=pass_threshold,
-            allow_single_family=allow_single_family, allowed_domains={"web_app_ui"},
-            expected_reviewer_model=expected_reviewer_model,
-        )
+        revisions = {
+            s["commit_sha"] for s in sessions
+            if isinstance(s, dict) and isinstance(s.get("commit_sha"), str) and s.get("grading_report") is None
+        }
+        for sha in sorted(revisions) or [None]:
+            _validate_attached_grading_report(
+                doc["grading_report"], errors,
+                error_prefix="grading_report", verdict_pass=panel_pass,
+                reject_label="panel verdict PASS", pass_threshold=pass_threshold,
+                allow_single_family=allow_single_family, allowed_domains={"web_app_ui"},
+                expected_commit_sha=sha, expected_reviewer_model=expected_reviewer_model,
+            )
     return errors
 
 
@@ -540,9 +532,9 @@ def validate_gate(
             errors.append(f"checks[{idx}]: must be an object")
             continue
         _require(isinstance(check.get("command"), str) and bool(check.get("command", "").strip()), errors, f"checks[{idx}]: command is required")
-        _require(isinstance(check.get("exit_code"), int), errors, f"checks[{idx}]: exit_code must be an integer")
+        _require(type(check.get("exit_code")) is int, errors, f"checks[{idx}]: exit_code must be an integer")
         _require(isinstance(check.get("evidence"), str) and bool(check.get("evidence", "").strip()), errors, f"checks[{idx}]: evidence (raw output excerpt or artifact path) is required")
-        if isinstance(check.get("exit_code"), int) and check["exit_code"] != 0:
+        if type(check.get("exit_code")) is int and check["exit_code"] != 0:
             failing += 1
     if verdict == "PASS" and failing:
         errors.append(f"verdict PASS is contradicted by {failing} check(s) with non-zero exit_code")

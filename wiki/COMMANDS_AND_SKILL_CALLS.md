@@ -248,7 +248,7 @@ GitLab pipelines can be started from **Build → Pipelines → Run pipeline** wi
 | System | Entry point | Trigger | File |
 |---|---|---|---|
 | GitHub Actions | `Model Efficiency & Gemini Availability Check` | schedule, workflow_dispatch | [`.github/workflows/model-efficiency-check.yml`](../.github/workflows/model-efficiency-check.yml) |
-| GitHub Actions | `Studio Governance & Pipelines CI` | push, pull_request, workflow_dispatch | [`.github/workflows/studio-ci.yml`](../.github/workflows/studio-ci.yml) |
+| GitHub Actions | `Studio Governance & Pipelines CI` | push, pull_request, merge_group, workflow_dispatch | [`.github/workflows/studio-ci.yml`](../.github/workflows/studio-ci.yml) |
 | GitHub Actions | `Studio Curator Update & Freshness Check` | schedule, workflow_dispatch | [`.github/workflows/studio-curator-check.yml`](../.github/workflows/studio-curator-check.yml) |
-| GitHub Actions | `Verify changes` | push, pull_request | [`.github/workflows/verify-changes.yml`](../.github/workflows/verify-changes.yml) |
+| GitHub Actions | `Verify changes` | push, pull_request, merge_group | [`.github/workflows/verify-changes.yml`](../.github/workflows/verify-changes.yml) |
 <!-- END GENERATED:ci-entry-points -->

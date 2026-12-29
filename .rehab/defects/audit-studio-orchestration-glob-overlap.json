@@ -1,0 +1,19 @@
+{
+  "root_cause": "Literal-prefix and sample-path guesses produced both missed and false writer conflicts.",
+  "prevention": "Traverse paired glob states with slash-aware wildcards, recursive directories and mandatory nonempty path segments. Exercise both orders and read-only roles.",
+  "scope": "Reviewed scripts/studio_orchestrator.py and callers, corresponding studio variants and local tests for glob overlap. Counted the affected production boundary in this project.",
+  "found": 1,
+  "fixed": 1,
+  "paths": [
+    "scripts/studio_orchestrator.py"
+  ],
+  "exceptions": [],
+  "proof": {
+    "test": "scripts/test_audit_studio_orchestration.py",
+    "command": "python -IB scripts/test_audit_studio_orchestration.py -v",
+    "failure": "test_glob_overlap failed before repair. Literal-prefix and sample-path guesses produced both missed and false writer conflicts.",
+    "success": "All 7 tests passed in isolation, including test_glob_overlap. Traverse paired glob states with slash-aware wildcards, recursive directories and mandatory nonempty path segments. Exercise both orders and read-only roles.",
+    "mutation": "Restoring the original glob overlap logic in isolation made test_glob_overlap fail again. Undoing the mutation restored the passing suite.",
+    "sha256": "5317c72d859bd4992b3461d41645e9b9f2c3f0cf145a594185b869f4697738e6"
+  }
+}

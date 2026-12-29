@@ -14,6 +14,11 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
+from scripts.model_availability import (
+    DEFAULT_AVAILABLE_CACHE_REL,
+    normalize_gemini_model_name,
+    parse_available_models,
+)
 from scripts.check_repository import (
     DEPRECATED_GEMINI_RE,
     GENERIC_MODEL_ID_RE,
@@ -24,7 +29,6 @@ from scripts.check_repository import (
 )
 
 DEFAULT_CATALOG_REL = Path("studio/model_catalog.json")
-DEFAULT_AVAILABLE_CACHE_REL = Path(".gemini/available_models.json")
 THINKING_LEVEL_ORDER = ("low", "medium", "high", "xhigh")
 VALID_THINKING_LEVELS = frozenset(THINKING_LEVEL_ORDER)
 ALLOWED_SWARM_PROVIDERS = ("claude", "openai", "xai")
@@ -113,58 +117,6 @@ def build_role_routing_map(catalog: dict[str, Any]) -> dict[str, dict[str, Any]]
                 "swarm_alternatives": dict(cfg.get("swarm_alternatives") or {}),
             }
     return role_map
-
-
-def parse_available_models(
-    root: Path,
-    available_csv: str | None = None,
-    available_file: Path | None = None,
-) -> set[str] | None:
-    if available_csv is not None:
-        return {
-            normalize_gemini_model_name(part)
-            for part in available_csv.split(",")
-            if part.strip()
-        }
-    if available_file is not None:
-        if not available_file.is_file():
-            raise FileNotFoundError(f"Available models file not found: {available_file}")
-        target: Path | None = available_file
-    else:
-        default_cache = root / DEFAULT_AVAILABLE_CACHE_REL
-        target = default_cache if default_cache.is_file() else None
-    if target is None:
-        return None
-    try:
-        doc = json.loads(target.read_text(encoding="utf-8"))
-    except json.JSONDecodeError as exc:
-        raise ValueError(f"{target}: invalid JSON ({exc})") from exc
-    if isinstance(doc, list):
-        return {normalize_gemini_model_name(x) for x in doc if isinstance(x, str) and x.strip()}
-    if isinstance(doc, dict):
-        if "available_gemini_models" in doc:
-            raw_list = doc["available_gemini_models"]
-        elif "models" in doc:
-            raw_list = doc["models"]
-        else:
-            raise ValueError(f"{target}: missing 'available_gemini_models' or 'models' list")
-        if not isinstance(raw_list, list):
-            raise ValueError(f"{target}: models field must be a JSON list")
-        out: set[str] = set()
-        for item in raw_list:
-            if isinstance(item, str) and item.strip():
-                out.add(normalize_gemini_model_name(item))
-            elif isinstance(item, dict) and isinstance(item.get("name"), str) and item["name"].strip():
-                out.add(normalize_gemini_model_name(item["name"]))
-        return out
-    raise ValueError(f"{target}: root must be a JSON list or object")
-
-
-def normalize_gemini_model_name(raw_name: str) -> str:
-    cleaned = raw_name.strip()
-    if cleaned.startswith("models/"):
-        cleaned = cleaned[len("models/") :]
-    return cleaned
 
 
 def is_adaptive_policy(catalog: dict[str, Any]) -> bool:
@@ -536,8 +488,12 @@ def fetch_gemini_models_live(
         pages += 1
 
         next_tok = payload.get("nextPageToken")
-        if not isinstance(next_tok, str) or not next_tok.strip() or next_tok in seen_tokens:
+        if next_tok is None or next_tok == "":
             break
+        if not isinstance(next_tok, str) or not next_tok.strip() or next_tok in seen_tokens:
+            raise ValueError("Gemini pagination token is invalid or repeated")
+        if pages >= max_pages:
+            raise ValueError("Gemini model list incomplete at page limit")
         seen_tokens.add(next_tok)
         page_token = next_tok
 
@@ -1133,13 +1089,13 @@ def cmd_sync_gemini(args: argparse.Namespace) -> int:
     if args.mock_response:
         payload = json.loads(Path(args.mock_response).read_text(encoding="utf-8"))
     else:
-        api_key = os.environ.get("GEMINI_API_KEY", "").strip() or os.environ.get("GOOGLE_API_KEY", "").strip()
+        api_key = os.environ.get("GEMINI_API_KEY", "").strip()
         if not api_key:
             print(
                 json.dumps(
                     {
                         "valid": False,
-                        "error": "GEMINI_API_KEY or GOOGLE_API_KEY environment variable is required for live sync-gemini (or pass --mock-response)",
+                        "error": "GEMINI_API_KEY environment variable is required for live sync-gemini (or pass --mock-response)",
                     },
                     indent=2,
                 ),

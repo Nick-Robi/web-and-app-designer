@@ -7,6 +7,31 @@ from unittest import TestCase
 from scripts.check_repository import REQUIRED_STUDIO_FILES, validate
 
 
+def _write_synthetic_cli(sdir):
+    (sdir / "synthetic_top.py").write_text(
+        "import argparse\n\n"
+        "def build():\n"
+        "    parser = argparse.ArgumentParser()\n"
+        "    parser.add_argument('--json', action='store_true')\n"
+        "    parser.add_argument('--strict', action='store_true')\n"
+        "    parser.add_argument('target', nargs='?')\n"
+        "    return parser\n",
+        encoding="utf-8",
+    )
+    (sdir / "synthetic_loop.py").write_text(
+        "import argparse\n\n"
+        "def build():\n"
+        "    parser = argparse.ArgumentParser()\n"
+        "    sub = parser.add_subparsers(dest='cmd')\n"
+        "    for name in ('validate', 'report'):\n"
+        "        p = sub.add_parser(name)\n"
+        "        p.add_argument('target')\n"
+        "        p.add_argument('--max-issues', type=int)\n"
+        "    return parser\n",
+        encoding="utf-8",
+    )
+
+
 class RosterMembershipTests(TestCase):
     def setUp(self):
         source = Path(__file__).resolve().parents[1]
@@ -383,28 +408,7 @@ class RosterMembershipTests(TestCase):
         for existing in (Path(__file__).resolve().parent).glob("*.py"):
             copy2(existing, self.root / "scripts" / existing.name)
 
-        (self.root / "scripts" / "synthetic_top.py").write_text(
-            "import argparse\n\n"
-            "def build():\n"
-            "    parser = argparse.ArgumentParser()\n"
-            "    parser.add_argument('--json', action='store_true')\n"
-            "    parser.add_argument('--strict', action='store_true')\n"
-            "    parser.add_argument('target', nargs='?')\n"
-            "    return parser\n",
-            encoding="utf-8",
-        )
-        (self.root / "scripts" / "synthetic_loop.py").write_text(
-            "import argparse\n\n"
-            "def build():\n"
-            "    parser = argparse.ArgumentParser()\n"
-            "    sub = parser.add_subparsers(dest='cmd')\n"
-            "    for name in ('validate', 'report'):\n"
-            "        p = sub.add_parser(name)\n"
-            "        p.add_argument('target')\n"
-            "        p.add_argument('--max-issues', type=int)\n"
-            "    return parser\n",
-            encoding="utf-8",
-        )
+        _write_synthetic_cli(self.root / "scripts")
         skill = self.root / ".agents/skills/frontend-engineer/SKILL.md"
         original = skill.read_text(encoding="utf-8")
 
@@ -493,28 +497,7 @@ class RosterMembershipTests(TestCase):
         for existing in (Path(__file__).resolve().parent).glob("*.py"):
             copy2(existing, self.root / "scripts" / existing.name)
 
-        (self.root / "scripts" / "synthetic_top.py").write_text(
-            "import argparse\n\n"
-            "def build():\n"
-            "    parser = argparse.ArgumentParser()\n"
-            "    parser.add_argument('--json', action='store_true')\n"
-            "    parser.add_argument('--strict', action='store_true')\n"
-            "    parser.add_argument('target', nargs='?')\n"
-            "    return parser\n",
-            encoding="utf-8",
-        )
-        (self.root / "scripts" / "synthetic_loop.py").write_text(
-            "import argparse\n\n"
-            "def build():\n"
-            "    parser = argparse.ArgumentParser()\n"
-            "    sub = parser.add_subparsers(dest='cmd')\n"
-            "    for name in ('validate', 'report'):\n"
-            "        p = sub.add_parser(name)\n"
-            "        p.add_argument('target')\n"
-            "        p.add_argument('--max-issues', type=int)\n"
-            "    return parser\n",
-            encoding="utf-8",
-        )
+        _write_synthetic_cli(self.root / "scripts")
         skill = self.root / ".agents/skills/frontend-engineer/SKILL.md"
         original = skill.read_text(encoding="utf-8")
         p_label = str(Path(".agents/skills/frontend-engineer/SKILL.md"))
@@ -669,28 +652,7 @@ class RosterMembershipTests(TestCase):
             "    return parser\n",
             encoding="utf-8",
         )
-        (sdir / "synthetic_top.py").write_text(
-            "import argparse\n\n"
-            "def build():\n"
-            "    parser = argparse.ArgumentParser()\n"
-            "    parser.add_argument('--json', action='store_true')\n"
-            "    parser.add_argument('--strict', action='store_true')\n"
-            "    parser.add_argument('target', nargs='?')\n"
-            "    return parser\n",
-            encoding="utf-8",
-        )
-        (sdir / "synthetic_loop.py").write_text(
-            "import argparse\n\n"
-            "def build():\n"
-            "    parser = argparse.ArgumentParser()\n"
-            "    sub = parser.add_subparsers(dest='cmd')\n"
-            "    for name in ('validate', 'report'):\n"
-            "        p = sub.add_parser(name)\n"
-            "        p.add_argument('target')\n"
-            "        p.add_argument('--max-issues', type=int)\n"
-            "    return parser\n",
-            encoding="utf-8",
-        )
+        _write_synthetic_cli(sdir)
         specs = _discover_script_cli_specs(sdir)
         sub_specs, top_specs = specs["synthetic_cli.py"]
         self.assertIn("--only-for-a", sub_specs["a"])

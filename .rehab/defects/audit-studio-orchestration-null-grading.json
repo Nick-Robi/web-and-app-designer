@@ -1,0 +1,19 @@
+{
+  "root_cause": "A readable JSON null report counted as present but skipped required grading.",
+  "prevention": "Require a decoded object for graded PASS and reject non-object reports before evaluation.",
+  "scope": "Reviewed scripts/studio_orchestrator.py and callers, corresponding studio variants and local tests for null grading. Counted the affected production boundary in this project.",
+  "found": 1,
+  "fixed": 1,
+  "paths": [
+    "scripts/studio_orchestrator.py"
+  ],
+  "exceptions": [],
+  "proof": {
+    "test": "scripts/test_audit_studio_orchestration.py",
+    "command": "python -IB scripts/test_audit_studio_orchestration.py -v",
+    "failure": "test_null_grading failed before repair. A readable JSON null report counted as present but skipped required grading.",
+    "success": "All 7 tests passed in isolation, including test_null_grading. Require a decoded object for graded PASS and reject non-object reports before evaluation.",
+    "mutation": "Restoring the original null grading logic in isolation made test_null_grading fail again. Undoing the mutation restored the passing suite.",
+    "sha256": "5317c72d859bd4992b3461d41645e9b9f2c3f0cf145a594185b869f4697738e6"
+  }
+}

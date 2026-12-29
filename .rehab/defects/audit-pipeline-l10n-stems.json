@@ -1,0 +1,19 @@
+{
+  "root_cause": "Repeated locale stems overwrote earlier catalogs in the CLI dictionary.",
+  "prevention": "Reject duplicate stems before parsing catalogs so every supplied locale is checked.",
+  "scope": "Checked l10n_pipeline.py and corresponding studio script variants and test callers for stems. Counted the affected workflow in this repository.",
+  "found": 1,
+  "fixed": 1,
+  "paths": [
+    "scripts/l10n_pipeline.py"
+  ],
+  "exceptions": [],
+  "proof": {
+    "test": "scripts/test_pipeline_audit_l10n.py",
+    "command": "python -IB -m unittest discover -s scripts -t . -p test_pipeline_audit_l10n.py -v",
+    "failure": "test_stems failed before repair. Repeated locale stems overwrote earlier catalogs in the CLI dictionary.",
+    "success": "test_stems passed with synthetic controls. Reject duplicate stems before parsing catalogs so every supplied locale is checked.",
+    "mutation": "Reinstating 'locales = {p.stem: json.loads(p.read_text(encoding=\"utf-8\")) for p in args.locale_files}' in an isolated copy failed test_stems. Restoring the fix passed.",
+    "sha256": "bfc3eb01dd935cf7d48eabe2f835142aaf776136751395b928a7b97b46a960c7"
+  }
+}

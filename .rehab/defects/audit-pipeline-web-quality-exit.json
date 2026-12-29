@@ -1,0 +1,19 @@
+{
+  "root_cause": "Boolean values compared equal to integer exit codes.",
+  "prevention": "Require exact integer exit status before checking for success.",
+  "scope": "Checked web_quality_pipeline.py and corresponding studio script variants and test callers for exit. Counted the affected workflow in this repository.",
+  "found": 1,
+  "fixed": 1,
+  "paths": [
+    "scripts/web_quality_pipeline.py"
+  ],
+  "exceptions": [],
+  "proof": {
+    "test": "scripts/test_pipeline_audit_web_quality.py",
+    "command": "python -IB -m unittest discover -s scripts -t . -p test_pipeline_audit_web_quality.py -v",
+    "failure": "test_exit failed before repair. Boolean values compared equal to integer exit codes.",
+    "success": "test_exit passed with synthetic controls. Require exact integer exit status before checking for success.",
+    "mutation": "Reinstating '_require(isinstance(check.get(\"exit_code\"), int), errors, f\"checks[{idx}]: exit_code must be an integer\")\\n        _require(isinsta' in an isolated copy failed test_exit. Restoring the fix passed.",
+    "sha256": "72eaa9d9596b3f4d79a0f7acdb20f04a6d8292e9199461e123d9d9065d943eb9"
+  }
+}

@@ -71,7 +71,12 @@
         "PASS"
       ],
       "default": "FAIL",
-      "description": "Default-FAIL gate verdict; PASS requires every check passed=true, exit_code=0, and all SHA-256 digests verified on disk."
+      "description": "PASS requires zero exit codes and a passing grading report verified by audit-gate."
+    },
+    "grading_report": {
+      "type": "object",
+      "required": ["schema_version", "grading_id", "domain", "commit_sha", "raw_score", "artifact_paths"],
+      "description": "The grading rubric checks the score, evidence, revision binding and independent review."
     },
     "recorded_at_utc": {
       "type": "string",
@@ -84,20 +89,9 @@
         "type": "object",
         "additionalProperties": false,
         "required": [
-          "passed",
-          "exit_code"
-        ],
-        "anyOf": [
-          {
-            "required": [
-              "name"
-            ]
-          },
-          {
-            "required": [
-              "id"
-            ]
-          }
+          "command",
+          "exit_code",
+          "evidence"
         ],
         "properties": {
           "id": {
@@ -110,7 +104,12 @@
           },
           "command": {
             "type": "string",
-            "minLength": 1
+            "pattern": "\\S"
+          },
+          "evidence": {
+            "type": "string",
+            "pattern": "\\S",
+            "description": "Raw output excerpt or artifact path."
           },
           "passed": {
             "type": "boolean"
@@ -176,6 +175,13 @@
         "type": "string"
       },
       "description": "Explicitly unverified hardware/manual checks kept open."
+    }
+  },
+  "if": { "properties": { "verdict": { "const": "PASS" } } },
+  "then": {
+    "required": ["grading_report"],
+    "properties": {
+      "checks": { "items": { "properties": { "exit_code": { "const": 0 } } } }
     }
   }
 }

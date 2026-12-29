@@ -1,0 +1,19 @@
+{
+  "root_cause": "Empty label IDs matched all anonymous controls while named nested controls were lost.",
+  "prevention": "Match explicit nonempty IDs or the first labelable control within an implicit label.",
+  "scope": "Checked web_quality_pipeline.py and corresponding studio script variants and test callers for labels. Counted the affected workflow in this repository.",
+  "found": 1,
+  "fixed": 1,
+  "paths": [
+    "scripts/web_quality_pipeline.py"
+  ],
+  "exceptions": [],
+  "proof": {
+    "test": "scripts/test_pipeline_audit_web_quality.py",
+    "command": "python -IB -m unittest discover -s scripts -t . -p test_pipeline_audit_web_quality.py -v",
+    "failure": "test_labels failed before repair. Empty label IDs matched all anonymous controls while named nested controls were lost.",
+    "success": "test_labels passed with synthetic controls. Match explicit nonempty IDs or the first labelable control within an implicit label.",
+    "mutation": "Reinstating 'labelled_ids = {e.attrs.get(\"for\", \"\").strip() for e in scanner.elements if e.tag == \"label\"}' in an isolated copy failed test_labels. Restoring the fix passed.",
+    "sha256": "72eaa9d9596b3f4d79a0f7acdb20f04a6d8292e9199461e123d9d9065d943eb9"
+  }
+}

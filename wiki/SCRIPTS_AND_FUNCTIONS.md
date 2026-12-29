@@ -135,6 +135,37 @@ Public API: `Finding`, `audit_html_text`, `parse_color`, `contrast_ratio`, `audi
 
 Public API: `summarize`, `load_agents`, `load_commands`, `load_skills`, `skill_category`, `load_cli_commands`, `load_ci_entry_points`, `build_index_blocks`, `render_index`, `update_index`, `build_agent_catalog_block`, `page_name_for`, `rewrite_link`, `rewrite_markdown_links`, `build_sidebar`, `render_gitlab_pages`, `render_github_pages`, `normalize_project_url`, `detect_project_url`, `detect_commit`, `commit_label`, `publish_gitlab`, `publish_github`, `build_parser`, `main`
 
+## Shared modules
+
+The tools import these modules directly. Use the calling tool to run a check.
+
+| File | Purpose |
+|---|---|
+| [`scripts/comment_rules_paths.ts`](../scripts/comment_rules_paths.ts) | Select files from the Git index or a commit comparison for the comment checker. |
+| [`scripts/model_availability.py`](../scripts/model_availability.py) | Normalize Gemini model names when reading model availability. |
+| [`scripts/pipeline_css_colors.py`](../scripts/pipeline_css_colors.py) | Parse CSS colors and convert OKLCH values to sRGB for quality checks. |
+| [`scripts/pipeline_message_syntax.py`](../scripts/pipeline_message_syntax.py) | Match nested braces and extract MessageFormat variables in localization checks. |
+| [`scripts/studio_shell_commands.py`](../scripts/studio_shell_commands.py) | Parse shell segments to determine which scripts a command invokes. |
+
+## Regression checks
+
+Run the Python checks with `python -m unittest discover -s scripts` and the Node checks with `node --test scripts/test_audit_studio_comments.mjs`.
+
+| File | Purpose |
+|---|---|
+| [`scripts/test_audit_gates.py`](../scripts/test_audit_gates.py) | Check how precision, skipped checks and errors affect delivery decisions. |
+| [`scripts/test_audit_studio_comments.mjs`](../scripts/test_audit_studio_comments.mjs) | Exercise staged snapshots, repeated rationale comments, anchors and PowerShell quoting. |
+| [`scripts/test_audit_studio_curator.py`](../scripts/test_audit_studio_curator.py) | Verify offline sources, model selection and catalog validation. |
+| [`scripts/test_audit_studio_model.py`](../scripts/test_audit_studio_model.py) | Check key selection and pagination when listing models. |
+| [`scripts/test_audit_studio_orchestration.py`](../scripts/test_audit_studio_orchestration.py) | Check write conflicts, empty assignments, placeholders and required brief fields. |
+| [`scripts/test_audit_studio_repository.py`](../scripts/test_audit_studio_repository.py) | Exercise tool quarantine, Git submodule state and documentation links. |
+| [`scripts/test_audit_studio_scout.py`](../scripts/test_audit_studio_scout.py) | Validate the full license declaration for a proposed skill. |
+| [`scripts/test_audit_studio_wiki.py`](../scripts/test_audit_studio_wiki.py) | Check generated sections, CI jobs, merge queues, Markdown fences and displayed repository URLs. |
+| [`scripts/test_pipeline_audit_l10n.py`](../scripts/test_pipeline_audit_l10n.py) | Cover time limits, locale files, line breaks and font metadata. |
+| [`scripts/test_pipeline_audit_web_quality.py`](../scripts/test_pipeline_audit_web_quality.py) | Check revision identity, process results, numerical thresholds and accessible labels. |
+| [`scripts/test_template_milestone_gate.py`](../scripts/test_template_milestone_gate.py) | Require evidence and a passing grade in milestone data. |
+| [`scripts/test_wiki_pipeline_helpers.py`](../scripts/test_wiki_pipeline_helpers.py) | Keep library modules out of the list of runnable commands. |
+
 ## Test suites
 
 | Suite | Runner |
