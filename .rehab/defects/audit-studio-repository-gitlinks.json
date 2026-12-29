@@ -1,0 +1,19 @@
+{
+  "root_cause": "A failed Git query in a checkout was treated like an archive without an index.",
+  "prevention": "Diagnose unavailable gitlink status for a checkout while allowing source archives to skip index checks.",
+  "scope": "Checked scripts/check_repository.py and adjacent callers and tests for gitlinks. Count covers this implementation in web-and-app-designer.",
+  "found": 1,
+  "fixed": 1,
+  "paths": [
+    "scripts/check_repository.py"
+  ],
+  "exceptions": [],
+  "proof": {
+    "test": "scripts/test_audit_studio_repository.py",
+    "command": "python -IB -X utf8 scripts/test_audit_studio_repository.py -v",
+    "failure": "Original failed test_gitlinks. AssertionError: 'failed to read Git gitlinks' not found in \"manifest.json: boundary_policy.never_ship_in_product must be true manifest.json: repository 'a' missing upstream manifest.json: repository 'a' missing clone_mode manifest.json: repository 'a",
+    "success": "Regression.test_gitlinks and all neighboring cases passed after restoration.",
+    "mutation": "Restored previous gitlinks behavior in an isolated copy. test_gitlinks failed with AssertionError: 'failed to read Git gitlinks' not found in \"manifest.json: boundary_policy.never_ship_in_product must be true manifest.json: repository 'a' missing upstream manifest.json: repository '",
+    "sha256": "f9fb168fa6b3e5d9e7af7aef45c66666f49a1055d196d8a1030aed41df2d6ee4"
+  }
+}

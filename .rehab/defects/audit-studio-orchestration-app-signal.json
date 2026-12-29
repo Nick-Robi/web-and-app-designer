@@ -1,0 +1,19 @@
+{
+  "root_cause": "The Expo framework substring sent web export requests to the application team.",
+  "prevention": "Use whole platform terms in prompt inference and retain explicit platform overrides.",
+  "scope": "Reviewed scripts/studio_orchestrator.py and callers, corresponding studio variants and local tests for app signal. Counted the affected production boundary in this project.",
+  "found": 1,
+  "fixed": 1,
+  "paths": [
+    "scripts/studio_orchestrator.py"
+  ],
+  "exceptions": [],
+  "proof": {
+    "test": "scripts/test_audit_studio_orchestration.py",
+    "command": "python -IB scripts/test_audit_studio_orchestration.py -v",
+    "failure": "test_app_signal failed before repair. The Expo framework substring sent web export requests to the application team.",
+    "success": "All 7 tests passed in isolation, including test_app_signal. Use whole platform terms in prompt inference and retain explicit platform overrides.",
+    "mutation": "Restoring the original app signal logic in isolation made test_app_signal fail again. Undoing the mutation restored the passing suite.",
+    "sha256": "5317c72d859bd4992b3461d41645e9b9f2c3f0cf145a594185b869f4697738e6"
+  }
+}

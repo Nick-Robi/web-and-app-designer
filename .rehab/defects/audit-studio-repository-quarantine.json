@@ -1,0 +1,19 @@
+{
+  "root_cause": "Path normalization erased root markers and case-sensitive checks missed alternate spellings of shipping directories.",
+  "prevention": "Reject rooted and escaping paths and compare the first normalized component without case in manifests and submodules.",
+  "scope": "Checked scripts/check_repository.py and adjacent callers and tests for quarantine. Count covers this implementation in web-and-app-designer.",
+  "found": 2,
+  "fixed": 2,
+  "paths": [
+    "scripts/check_repository.py"
+  ],
+  "exceptions": [],
+  "proof": {
+    "test": "scripts/test_audit_studio_repository.py",
+    "command": "python -IB -X utf8 scripts/test_audit_studio_repository.py -v",
+    "failure": "Original failed test_quarantine. AssertionError: 'escapes repository' not found in \"manifest.json: boundary_policy.never_ship_in_product must be true manifest.json: repository 'a' missing upstream manifest.json: repository 'a' missing clone_mode manifest.json: repository 'a' missing",
+    "success": "Regression.test_quarantine and all neighboring cases passed after restoration.",
+    "mutation": "Restored previous quarantine behavior in an isolated copy. test_quarantine failed with AssertionError: 'escapes repository' not found in \"manifest.json: boundary_policy.never_ship_in_product must be true manifest.json: repository 'a' missing upstream manifest.json: repository 'a' missin",
+    "sha256": "f9fb168fa6b3e5d9e7af7aef45c66666f49a1055d196d8a1030aed41df2d6ee4"
+  }
+}

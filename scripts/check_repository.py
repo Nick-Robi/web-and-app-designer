@@ -6,7 +6,7 @@ import subprocess
 import sys
 import tomllib
 from collections import deque
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 from typing import Any
 from urllib.parse import unquote
 
@@ -656,6 +656,20 @@ def _validate_script_refs(
     return errors
 
 
+def _relative_link(root: Path, md_path: Path, raw_target: str) -> tuple[str, bool] | None:
+    target_part = re.split(r'\s+["\']', raw_target, maxsplit=1)[0].strip()
+    target_clean = unquote(target_part.split("#", 1)[0].split("?", 1)[0].strip("<>"))
+    if not target_clean or target_clean.startswith(("http://", "https://", "mailto:", "file:", "tel:", "data:", "#")):
+        return None
+    if any(ch in target_clean for ch in ("<", ">", "{", "}")):
+        return None
+    candidate = (root / target_clean.lstrip("/")) if target_clean.startswith("/") else (md_path.parent / target_clean)
+    try:
+        return target_clean, candidate.exists()
+    except OSError:
+        return target_clean, False
+
+
 def _scan_markdown_links_line(line: str) -> tuple[list[tuple[str, str]], str]:
     n = len(line)
     bt_runs: list[tuple[int, int, int]] = []
@@ -798,17 +812,10 @@ def _validate_skill_links_and_refs(
             for raw_label, raw_target_str in line_links:
                 label = raw_label.strip().strip("`").strip()
                 raw_target = raw_target_str.strip()
-                target_part = re.split(r'\s+["\']', raw_target, maxsplit=1)[0].strip()
-                target_clean = unquote(target_part.split("#", 1)[0].split("?", 1)[0].strip("<>"))
-                if not target_clean or target_clean.startswith(("http://", "https://", "mailto:", "file:", "tel:", "data:", "#")):
+                link = _relative_link(root, md_path, raw_target)
+                if link is None:
                     continue
-                if any(ch in target_clean for ch in ("<", ">", "{", "}")):
-                    continue
-                candidate = (root / target_clean.lstrip("/")) if target_clean.startswith("/") else (md_path.parent / target_clean)
-                try:
-                    exists = candidate.exists()
-                except OSError:
-                    exists = False
+                target_clean, exists = link
                 if not exists:
                     if raw_target not in reported_links:
                         reported_links.add(raw_target)
@@ -1061,7 +1068,7 @@ def _parse_gitmodules(path: Path) -> dict[str, str]:
             k, v = (part.strip() for part in line.split("=", 1))
             key_low = k.lower()
             if key_low == "path":
-                cur_path = _norm_repo_relpath(v)
+                cur_path = v.strip('"') if PureWindowsPath(v.strip('"')).anchor else _norm_repo_relpath(v)
             elif key_low == "url":
                 cur_url = v
     if in_submodule and cur_path:
@@ -1174,11 +1181,11 @@ def _validate_tool_manifest(
                 errors.append(f"{manifest_rel}: repository '{rid or idx}' has invalid local_path")
             else:
                 norm_lp = _norm_repo_relpath(local_path)
-                if norm_lp in ("", ".", "..") or norm_lp.startswith("../"):
+                if PureWindowsPath(local_path.strip().strip('"')).anchor or norm_lp in ("", ".", "..") or norm_lp.startswith("../"):
                     errors.append(
                         f"{manifest_rel}: repository '{rid or idx}' local_path '{local_path}' escapes repository root"
                     )
-                elif norm_lp == "product" or norm_lp.startswith("product/"):
+                elif norm_lp.partition("/")[0].casefold() == "product":
                     errors.append(
                         f"{manifest_rel}: authoring tool '{rid}' local_path '{norm_lp}' must live outside product/"
                     )
@@ -1198,7 +1205,9 @@ def _validate_tool_manifest(
     prefix_slash = tools_prefix.rstrip("/") + "/"
     all_gitmodules = _parse_gitmodules(root / ".gitmodules")
     for gm_path in sorted(all_gitmodules):
-        if gm_path == "product" or gm_path.startswith("product/"):
+        if PureWindowsPath(gm_path).anchor or gm_path in (".", "..") or gm_path.startswith("../"):
+            errors.append(f".gitmodules: submodule '{gm_path}' escapes repository root")
+        elif gm_path.partition("/")[0].casefold() == "product":
             errors.append(f".gitmodules: authoring submodule '{gm_path}' must live outside product/")
     gitmodules = {p: u for p, u in all_gitmodules.items() if p.startswith(prefix_slash)}
     for sub_path, upstream_url in sorted(manifest_submodules.items()):
@@ -1213,7 +1222,9 @@ def _validate_tool_manifest(
             errors.append(f".gitmodules: submodule '{gm_path}' missing from {manifest_rel}")
 
     gitlinks = _read_gitlink_commits(root, tools_prefix)
-    if gitlinks is not None:
+    if gitlinks is None and (root / ".git").exists():
+        errors.append(f"{manifest_rel}: failed to read Git gitlinks for {tools_prefix}")
+    elif gitlinks is not None:
         for sub_path, expected_sha in sorted(manifest_commits.items()):
             actual_sha = gitlinks.get(sub_path)
             if actual_sha is None:
@@ -1400,17 +1411,10 @@ def validate_wiki_docs(
             line_links, _ = _scan_markdown_links_line(line)
             for _, raw_target_str in line_links:
                 raw_target = raw_target_str.strip()
-                target_part = re.split(r'\s+["\']', raw_target, maxsplit=1)[0].strip()
-                target_clean = unquote(target_part.split("#", 1)[0].split("?", 1)[0].strip("<>"))
-                if not target_clean or target_clean.startswith(("http://", "https://", "mailto:", "file:", "tel:", "data:", "#")):
+                link = _relative_link(root, md_path, raw_target)
+                if link is None:
                     continue
-                if any(ch in target_clean for ch in ("<", ">", "{", "}")):
-                    continue
-                candidate = (root / target_clean.lstrip("/")) if target_clean.startswith("/") else (md_path.parent / target_clean)
-                try:
-                    exists = candidate.exists()
-                except OSError:
-                    exists = False
+                target_clean, exists = link
                 if not exists and raw_target not in reported_links:
                     reported_links.add(raw_target)
                     errors.append(f"{rel_label}: broken relative markdown link '{raw_target}'")
@@ -1642,15 +1646,18 @@ def validate(root: Path) -> list[str]:
         skill_body = parsed_skill[1]
         if has_unrendered_template(skill_body):
             errors.append(f"{skill_path}: contains unrendered template syntax")
-        if skill_dir.name in expected_skills:
+        role_skill = skill_dir.name in expected_skills
+        if role_skill or skill_dir.name in CORE_SHARED_STUDIO_SKILLS:
+            required = REQUIRED_ROLE_SKILL_SECTIONS if role_skill else ("Raw Starting Material", "Unprompted Expert Practices")
             raw_sections, prose_sections, dup_headings = parse_markdown_sections_detailed(skill_body)
             for dup in dup_headings:
                 errors.append(f"{skill_path}: duplicate section '## {dup}'")
-            for section in REQUIRED_ROLE_SKILL_SECTIONS:
+            for section in required:
                 if section not in raw_sections:
                     errors.append(f"{skill_path}: missing section '## {section}'")
                 elif not _has_substantive_prose(prose_sections[section]):
                     errors.append(f"{skill_path}: empty section '## {section}'")
+        if role_skill:
             if (
                 "Verify" in prose_sections
                 and _has_substantive_prose(prose_sections["Verify"])
@@ -1658,14 +1665,6 @@ def validate(root: Path) -> list[str]:
             ):
                 errors.append(f"{skill_path}: '## Verify' must declare External Ground-Truth Oracles")
         elif skill_dir.name in CORE_SHARED_STUDIO_SKILLS:
-            raw_sections, prose_sections, dup_headings = parse_markdown_sections_detailed(skill_body)
-            for dup in dup_headings:
-                errors.append(f"{skill_path}: duplicate section '## {dup}'")
-            for section in ("Raw Starting Material", "Unprompted Expert Practices"):
-                if section not in raw_sections:
-                    errors.append(f"{skill_path}: missing section '## {section}'")
-                elif not _has_substantive_prose(prose_sections[section]):
-                    errors.append(f"{skill_path}: empty section '## {section}'")
             non_fenced_prose = _strip_comments(strip_fenced_code(skill_body))
             if not EXTERNAL_ORACLE_RE.search(non_fenced_prose):
                 errors.append(f"{skill_path}: must declare External Ground-Truth Oracles")

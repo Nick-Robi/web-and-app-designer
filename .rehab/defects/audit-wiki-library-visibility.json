@@ -1,0 +1,19 @@
+{
+ "root_cause": "The command index advertised two newly extracted private Python libraries as executable scripts.",
+ "prevention": "Classify both helpers with the other library-only modules. The regression requires the two original command entry points to remain in the inventory.",
+ "scope": "Checked the Web and App Designer scripts and their generated command rows, plus the shared library lists in both other studio projects.",
+ "found": 2,
+ "fixed": 2,
+ "paths": [
+  "scripts/wiki_sync.py"
+ ],
+ "exceptions": [],
+ "proof": {
+  "test": "scripts/test_wiki_pipeline_helpers.py",
+  "command": "python -IB -m unittest discover -s scripts -p test_wiki_pipeline_helpers.py",
+  "failure": "Original discovery reported four scripts for two commands, adding the CSS and message syntax modules.",
+  "success": "Both real entry points were retained. Only the two non-executable helpers were filtered.",
+  "mutation": "Removing the CSS library classification from a scratch copy reintroduced its row and failed the list comparison. Restoring it passed.",
+  "sha256": "60cc82535abe5186e139bd9318b36b90ee98eb716142b015a68c954d32e511bf"
+ }
+}
