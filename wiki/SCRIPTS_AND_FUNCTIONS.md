@@ -163,6 +163,7 @@ Run the Python checks with `python -m unittest discover -s scripts` and the Node
 | [`scripts/test_audit_studio_wiki.py`](../scripts/test_audit_studio_wiki.py) | Check generated sections, CI jobs, merge queues, Markdown fences and displayed repository URLs. |
 | [`scripts/test_pipeline_audit_l10n.py`](../scripts/test_pipeline_audit_l10n.py) | Cover time limits, locale files, line breaks and font metadata. |
 | [`scripts/test_pipeline_audit_web_quality.py`](../scripts/test_pipeline_audit_web_quality.py) | Check revision identity, process results, numerical thresholds and accessible labels. |
+| [`scripts/test_studio_skill_io.py`](../scripts/test_studio_skill_io.py) | Check viewer startup, report rendering and skill archive integrity offline with Python and Node. |
 | [`scripts/test_template_milestone_gate.py`](../scripts/test_template_milestone_gate.py) | Require evidence and a passing grade in milestone data. |
 | [`scripts/test_wiki_pipeline_helpers.py`](../scripts/test_wiki_pipeline_helpers.py) | Keep library modules out of the list of runnable commands. |
 
